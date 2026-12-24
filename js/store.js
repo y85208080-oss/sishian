@@ -1,14 +1,7 @@
 (function (root) {
   'use strict';
 
-  var KEY = 'sishian-v1';
-
-  var SEASONS = {
-    winter: { key: 'winter', char: '梅', name: '冬', label: '冬 · 梅', accent: '#B4473A', soft: '#F4E4DF', deep: '#8E3A31' },
-    spring: { key: 'spring', char: '兰', name: '春', label: '春 · 兰', accent: '#4F7265', soft: '#E4EEE7', deep: '#34584C' },
-    summer: { key: 'summer', char: '竹', name: '夏', label: '夏 · 竹', accent: '#5D7C54', soft: '#E8EFE2', deep: '#3E5A37' },
-    autumn: { key: 'autumn', char: '菊', name: '秋', label: '秋 · 菊', accent: '#B07A3C', soft: '#F3E8D6', deep: '#845527' }
-  };
+  var KEY = 'wanqing-v1';
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
 
@@ -36,14 +29,6 @@
     if (h < 13) return '中午好';
     if (h < 18) return '下午好';
     return '晚上好';
-  }
-
-  function seasonOf(d) {
-    var m = (d || new Date()).getMonth() + 1;
-    if (m === 12 || m <= 2) return SEASONS.winter;
-    if (m <= 5) return SEASONS.spring;
-    if (m <= 8) return SEASONS.summer;
-    return SEASONS.autumn;
   }
 
   function seed() {
@@ -83,7 +68,7 @@
         dialect: 'mandarin',
         sound: true,
         speech: true,
-        season: 'auto',
+        sleepScene: 'moon',
         volume: 0.6
       }
     };
@@ -219,10 +204,10 @@
     var n = now || new Date();
     var plan = dosesFor(data, dk).map(function (dose) {
       var diff = minutesUntil(dose.at, n);
-      var status = dose.taken ? 'done' : (diff <= 60 && diff >= -180 ? 'now' : 'todo');
+      var status = dose.taken ? 'done' : diff < -30 ? 'late' : (diff <= 60 ? 'now' : 'todo');
       return {
         type: 'med', time: dose.time, title: dose.name, sub: dose.dose + ' · ' + dose.instruction,
-        status: status, dose: dose, icon: 'pill', href: '#/elder/timeline'
+        status: status, dose: dose, icon: 'pill', href: '#/elder/today'
       };
     });
 
@@ -236,11 +221,7 @@
       });
     }
 
-    event('09:30', 'music', '晨起听曲', '古筝 · 松风', 'music', data.lastMusic === dk, '#/elder/music');
     event('10:30', 'health', '记一笔身体', '血压、体重、今天的感觉', 'heart', (data.vitals || []).some(function (v) { return v.dk === dk; }), '#/elder/health');
-    event('15:00', 'breath', '慢呼吸', '4-7-8 · 跟着圆圈', 'breath', data.lastBreath === dk, '#/elder/breath');
-    event('19:00', 'memory', '留个念想', '拍张照、写句话', 'photo', (data.memories || []).some(function (m) { return m.dk === dk; }), '#/elder/memories');
-    event('20:00', 'story', '听个老故事', '五六十年代 · 老北京', 'story', false, '#/elder/story');
     event('21:30', 'sleep', '睡前准备', '关灯 · 雨声 · 慢慢睡', 'moon', data.lastSleep === dk, '#/elder/sleep');
 
     plan.sort(function (a, b) { return a.time.localeCompare(b.time); });
@@ -366,7 +347,6 @@
 
   root.Store = {
     KEY: KEY,
-    SEASONS: SEASONS,
     seed: seed,
     load: load,
     save: save,
@@ -374,7 +354,6 @@
     nowTime: nowTime,
     cnDate: cnDate,
     greeting: greeting,
-    seasonOf: seasonOf,
     uid: uid,
     dosesFor: dosesFor,
     nextDose: nextDose,

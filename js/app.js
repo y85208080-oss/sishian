@@ -16,19 +16,22 @@
     route: {},
     chatPending: false,
     chatCount: 0,
-    breath: null,
+    relax: null,
     sleeping: false,
     musicTimer: null,
     ambienceKind: '',
+    sleepTimer: null,
+    sleepTimerEnd: 0,
+    sleepTimerMinutes: 0,
+    sleepTick: null,
+    operaId: 'jingju',
+    operaLive: 0,
+    operaPlaying: false,
     recognition: null,
     sosTimer: null,
     sosCount: 3,
     sosLocation: '',
     memoryDraft: null,
-    healthDraft: '',
-    storyIndex: 0,
-    timer: null,
-    clock: null,
     musicTimerMinutes: 0,
     reminderDose: null,
     chatPrefill: '',
@@ -36,13 +39,15 @@
     lastHash: ''
   };
 
-  var SEASON_KEYS = ['winter', 'spring', 'summer', 'autumn'];
-
   var ICONS = {
     home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg>',
     music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l9-2v10"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="15.5" cy="15.5" r="2.5"/></svg>',
     chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 3v-5.5A7.5 7.5 0 0 1 11.5 4h1A7.5 7.5 0 0 1 20 11.5Z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg>',
     me: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-4 3.2-6 7-6s6.2 2 7 6"/></svg>',
+    sishi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.6" height="6.6" rx="2"/><rect x="13.4" y="4" width="6.6" height="6.6" rx="2"/><rect x="4" y="13.4" width="6.6" height="6.6" rx="2"/><rect x="13.4" y="13.4" width="6.6" height="6.6" rx="2"/></svg>',
+    scan: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.2" r="2.4"/><path d="M12 8.4v6.4M12 10.6 7.8 13M12 10.6l4.2 2.4M12 14.8l-3 5M12 14.8l3 5"/></svg>',
+    opera: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5c2.2 1.3 4.4 1.3 6.6 0v4.2c0 4.6-2.8 7.8-6.6 7.8-1.6 0-2.6-1-2.6-2.6V6.6C2.4 5.4 3.4 4.6 5 4.5Z"/><path d="M8.3 8.1h.01M8.3 12.4c1.4.9 2.6.5 3.3-.4"/><path d="M15 6.5c2.6-.5 4.6.6 5.4 2.7.9 2.4-.7 5-3.3 5.9"/></svg>',
+    wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9c2.2 0 2.2 2 4.4 2S9.6 9 11.8 9s2.2 2 4.4 2 2.2-2 4.4-2"/><path d="M3 14.5c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2"/></svg>',
     pill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.2" y="8.8" width="13.6" height="6.4" rx="3.2" transform="rotate(-45 12 12)"/><path d="M8.2 8.2 15.8 15.8"/></svg>',
     moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.2 8.2 0 1 0 10.5 10.5Z"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 8.8c0 5-8 10.2-8 10.2S4 13.8 4 8.8A4.3 4.3 0 0 1 12 6.6a4.3 4.3 0 0 1 8 2.2Z"/></svg>',
@@ -73,13 +78,6 @@
     });
   }
 
-  function seasonInfo() {
-    var auto = Store.seasonOf();
-    var chosen = App.data && App.data.settings ? App.data.settings.season : 'auto';
-    var key = chosen && chosen !== 'auto' ? chosen : auto.key;
-    return Store.SEASONS[key] || Store.SEASONS.winter;
-  }
-
   function dialect() {
     return App.data && App.data.settings ? App.data.settings.dialect : 'mandarin';
   }
@@ -91,12 +89,7 @@
   }
 
   function seal(cls) {
-    return '<img class="seal ' + (cls || '') + '" src="assets/logo.svg" alt="四时安" />';
-  }
-
-  function seasonChip() {
-    var s = seasonInfo();
-    return '<span class="season-chip" data-season="' + s.key + '"><b>' + s.char + '</b>' + s.label + '</span>';
+    return '<img class="seal ' + (cls || '') + '" src="assets/logo.svg" alt="晚晴" />';
   }
 
   function topbar(opts) {
@@ -105,7 +98,7 @@
       : '';
     return (
       '<header class="topbar">' +
-        '<div class="brand">' + seal('seal-sm') + '<span class="brand-word">四时安</span>' + seasonChip() + '</div>' +
+        '<div class="brand">' + seal('seal-sm') + '</div>' +
         '<div class="top-actions">' + back + (opts && opts.right ? opts.right : '') + '</div>' +
       '</header>'
     );
@@ -121,8 +114,7 @@
         ]
       : [
           { key: 'today', label: '今日', href: '/elder/today', icon: 'home' },
-          { key: 'music', label: '听曲', href: '/elder/music', icon: 'music' },
-          { key: 'chat', label: '陪聊', href: '/elder/chat', icon: 'chat' },
+          { key: 'sishi', label: '四时', href: '/elder/sishi', icon: 'sishi' },
           { key: 'me', label: '我的', href: '/elder/me', icon: 'me' }
         ];
     return (
@@ -138,9 +130,9 @@
   }
 
   function tabFor(name) {
-    if (name === 'elder-today' || name === 'elder-timeline') return { role: 'elder', key: name === 'elder-today' ? 'today' : '' };
+    if (name === 'elder-today') return { role: 'elder', key: 'today' };
     if (name.indexOf('elder-') === 0) {
-      var map = { 'elder-music': 'music', 'elder-chat': 'chat', 'elder-me': 'me' };
+      var map = { 'elder-sishi': 'sishi', 'elder-me': 'me' };
       return map[name] ? { role: 'elder', key: map[name] } : null;
     }
     if (name.indexOf('child-') === 0) {
@@ -159,12 +151,12 @@
     }
     var map = {
       '/elder/today': 'elder-today',
-      '/elder/timeline': 'elder-timeline',
+      '/elder/sishi': 'elder-sishi',
       '/elder/music': 'elder-music',
       '/elder/chat': 'elder-chat',
       '/elder/me': 'elder-me',
       '/elder/sleep': 'elder-sleep',
-      '/elder/breath': 'elder-breath',
+      '/elder/opera': 'elder-opera',
       '/elder/health': 'elder-health',
       '/elder/memories': 'elder-memories',
       '/elder/story': 'elder-story',
@@ -181,22 +173,22 @@
   }
 
   var PAGE_TITLES = {
-    welcome: '四时安 · 四季平安，按时安心',
-    'elder-today': '四时安 · 今天',
-    'elder-timeline': '四时安 · 今天的时间线',
-    'elder-music': '四时安 · 听曲',
-    'elder-chat': '四时安 · 和老安说话',
-    'elder-me': '四时安 · 我的',
-    'elder-sleep': '四时安 · 睡吧',
-    'elder-breath': '四时安 · 慢呼吸',
-    'elder-health': '四时安 · 记一笔身体',
-    'elder-memories': '四时安 · 回忆',
-    'elder-story': '四时安 · 老故事',
-    'elder-story-detail': '四时安 · 老故事',
-    'child-today': '四时安 · 家人端',
-    'child-meds': '四时安 · 药单',
-    'child-health': '四时安 · 健康记录',
-    'child-settings': '四时安 · 设置'
+    welcome: '晚晴 · 日子慢慢过',
+    'elder-today': '晚晴 · 今天',
+    'elder-sishi': '晚晴 · 四时',
+    'elder-music': '晚晴 · 梅 · 听曲',
+    'elder-chat': '晚晴 · 兰 · 小婉',
+    'elder-me': '晚晴 · 我的',
+    'elder-sleep': '晚晴 · 竹 · 安睡',
+    'elder-opera': '晚晴 · 菊 · 听戏',
+    'elder-health': '晚晴 · 记一笔身体',
+    'elder-memories': '晚晴 · 回忆',
+    'elder-story': '晚晴 · 老故事',
+    'elder-story-detail': '晚晴 · 老故事',
+    'child-today': '晚晴 · 家人',
+    'child-meds': '晚晴 · 药单',
+    'child-health': '晚晴 · 健康记录',
+    'child-settings': '晚晴 · 设置'
   };
 
   function go(path) {
@@ -210,12 +202,12 @@
     switch (App.route.name) {
       case 'welcome': html = viewWelcome(); break;
       case 'elder-today': html = viewToday(); break;
-      case 'elder-timeline': html = viewTimeline(); break;
+      case 'elder-sishi': html = viewSishi(); break;
       case 'elder-music': html = viewMusic(); break;
       case 'elder-chat': html = viewChat(); break;
       case 'elder-me': html = viewMe(); break;
       case 'elder-sleep': html = viewSleep(); break;
-      case 'elder-breath': html = viewBreathPage(); break;
+      case 'elder-opera': html = viewOpera(); break;
       case 'elder-health': html = viewHealth(); break;
       case 'elder-memories': html = viewMemories(); break;
       case 'elder-story': html = viewStory(); break;
@@ -239,10 +231,8 @@
     }
 
     document.documentElement.dataset.role = App.route.role;
-    var s = seasonInfo();
-    document.documentElement.dataset.season = s.key;
-    document.documentElement.dataset.font = (App.data.settings.fontScale || 100) > 115 ? 'large' : 'normal';
     document.documentElement.style.setProperty('--fs', Math.round(22 * (App.data.settings.fontScale || 100) / 100) + 'px');
+    document.documentElement.style.setProperty('--ui-scale', App.route.role === 'child' ? 1 : (App.data.settings.fontScale || 100) / 100);
     document.title = PAGE_TITLES[App.route.name] || PAGE_TITLES.welcome;
 
     if (App.route.name !== 'elder-chat') Sound.stopSpeak();
@@ -251,7 +241,13 @@
       if (App.musicTimer) { root.clearTimeout(App.musicTimer); App.musicTimer = null; }
       App.musicTimerMinutes = 0;
     }
-    if (App.route.name !== 'elder-sleep') Sound.ambienceStop();
+    if (App.route.name !== 'elder-sleep') {
+      Sound.ambienceStop();
+      App.ambienceKind = '';
+      App.sleeping = false;
+      stopSleepTimer();
+    }
+    if (App.route.name !== 'elder-opera') stopOpera();
 
     closeSheet();
     if (routeChanged) root.scrollTo(0, 0);
@@ -274,6 +270,8 @@
     var dateEls = document.querySelectorAll('[data-live="date"]');
     for (var i = 0; i < timeEls.length; i += 1) timeEls[i].textContent = Store.nowTime();
     for (var j = 0; j < dateEls.length; j += 1) dateEls[j].textContent = Store.cnDate();
+    var left = document.getElementById('sleep-left');
+    if (left) left.textContent = sleepTimerLabel();
   }
 
   /* ---------- 欢迎 ---------- */
@@ -281,15 +279,14 @@
     return (
       '<div class="welcome">' +
         '<div class="welcome-brand">' +
-          '<div class="welcome-lockup">' + seal('seal-xl') + '<img class="welcome-bamboo" src="assets/bamboo.svg" alt="" /></div>' +
-          '<div class="welcome-word">四时安</div>' +
-          '<div class="welcome-en">SISHI AN</div>' +
-          '<p class="welcome-slogan">四季平安，按时安心。</p>' +
+          '<div class="welcome-mark">' + seal('seal-xl') + '</div>' +
+          '<p class="welcome-slogan">日子慢慢过，晚晴陪着你。</p>' +
+          '<p class="welcome-tag">梅 · 兰 · 竹 · 菊</p>' +
         '</div>' +
         '<div class="welcome-panel">' +
-          '<p class="eyebrow">给长辈，也给家人</p>' +
+          '<p class="eyebrow">晚晴 · 给长辈的四时陪伴</p>' +
           '<h1 class="welcome-title">把日子，<br/>过成四时。</h1>' +
-          '<p class="welcome-lead">药有人提醒，话有人听，遇事能喊人。<br/>大字、大按钮，第一次用也不用教。</p>' +
+          '<p class="welcome-lead">药有人提醒，话有人听，遇事能喊人。<br/>听曲、说话、安睡、听戏，都在一处。</p>' +
           '<div class="role-cards">' +
             '<button class="role-card" data-action="choose-role" data-role="elder">' +
               '<span class="role-seal">长</span>' +
@@ -311,14 +308,12 @@
   /* ---------- 老人端：今天 ---------- */
   function viewToday() {
     var next = Store.nextDose(App.data);
-    if (next && next.dayLabel !== '今天') next = null;
     var plan = Store.dayPlan(App.data, Store.dateKey());
     var sidePlan = plan.filter(function (item) {
-      return !(next && item.type === 'med' && item.dose && item.dose.medId === next.medId && item.dose.time === next.time);
+      return !(next && item.type === 'med' && item.dose && item.dose.medId === next.medId && item.dose.time === next.time && item.dose.dk === next.dk);
     });
     var note = Store.unreadNote(App.data);
     var mood = App.data.mood[Store.dateKey()];
-    var s = seasonInfo();
 
     return (
       '<div class="page today-page">' +
@@ -331,7 +326,7 @@
               '<div class="hero-date" data-live="date">' + Store.cnDate() + '</div>' +
               '<h1 class="hero-hello">' + Store.greeting() + '，<br/>' + esc(App.data.profile.name) + '。</h1>' +
               '<div class="hero-time" data-live="time">' + Store.nowTime() + '</div>' +
-              '<div class="hero-season">' + s.label + ' · 今天慢慢来</div>' +
+              '<div class="hero-season">晚晴 · 今天慢慢来</div>' +
             '</div>' +
             medCard(next) +
             '<div class="mood-card">' +
@@ -351,8 +346,8 @@
             '</div>' +
           '</section>' +
           '<aside class="today-side">' +
-            '<div class="side-head"><h2>今天</h2><button class="text-link" data-action="go" data-href="/elder/timeline">看全天</button></div>' +
-            '<ol class="mini-timeline">' + sidePlan.slice(0, 6).map(miniItem).join('') + '</ol>' +
+            '<div class="side-head"><h2>今天的照护</h2><span class="side-count">' + sidePlan.filter(function (i) { return i.status !== 'done'; }).length + ' 件待办</span></div>' +
+            '<ol class="mini-timeline">' + sidePlan.map(miniItem).join('') + '</ol>' +
             '<div class="side-note">到点会轻声提醒，不催您。</div>' +
           '</aside>' +
         '</div>' +
@@ -390,6 +385,7 @@
       );
     }
     var count = next.overdue ? '晚了一点，先吃吧' : gapLabel(next.minutes);
+    var isToday = next.dayLabel === '今天';
     return (
       '<section class="med-card' + (next.overdue ? ' due' : '') + '">' +
         '<div class="med-kicker">下一顿药 · ' + next.dayLabel + ' ' + next.time + '</div>' +
@@ -401,7 +397,9 @@
         '<div class="med-foot">' +
           '<span class="med-count">' + count + '</span>' +
           '<div class="med-actions">' +
-            '<button class="btn primary" data-action="take-next">已吃</button>' +
+            (isToday
+              ? '<button class="btn primary" data-action="take-next">已吃</button>'
+              : '<button class="btn ghost" data-action="tomorrow-ok">明早提醒我</button>') +
             '<button class="btn ghost" data-action="preview-remind">试听提醒</button>' +
           '</div>' +
         '</div>' +
@@ -412,10 +410,10 @@
   }
 
   function miniItem(item) {
-    var status = item.status === 'done' ? '好了' : item.status === 'now' ? '现在' : '';
+    var status = item.status === 'done' ? '好了' : item.status === 'now' ? '现在' : item.status === 'late' ? '已过点' : '';
     var action = item.type === 'med'
       ? 'data-action="open-dose" data-med="' + item.dose.medId + '" data-time="' + item.dose.time + '" data-dk="' + item.dose.dk + '"'
-      : 'data-action="go" data-href="' + (item.href || '#/elder/timeline') + '"';
+      : 'data-action="go" data-href="' + (item.href || '#/elder/today') + '"';
     return (
       '<li class="tl-item ' + item.status + '" ' + action + '>' +
         '<span class="tl-time">' + item.time + '</span>' +
@@ -426,45 +424,35 @@
     );
   }
 
-  /* ---------- 老人端：时间线 ---------- */
-  function viewTimeline() {
-    var dk = Store.dateKey();
-    var plan = Store.dayPlan(App.data, dk);
+  /* ---------- 老人端：四时 ---------- */
+  function viewSishi() {
+    var cards = [
+      { key: 'mei', char: '梅', season: '冬 · 梅', title: '听曲', sub: '古琴、琵琶、古筝<br/>三段现场合成', href: '/elder/music' },
+      { key: 'lan', char: '兰', season: '春 · 兰', title: '小婉', sub: '说说话，她一直在<br/>普通话、粤语、四川话', href: '/elder/chat' },
+      { key: 'zhu', char: '竹', season: '夏 · 竹', title: '安睡', sub: '雨声、呼吸、身体扫描<br/>陪着您慢慢睡', href: '/elder/sleep' },
+      { key: 'ju', char: '菊', season: '秋 · 菊', title: '听戏', sub: '京剧、黄梅戏<br/>越剧、昆曲', href: '/elder/opera' }
+    ];
     return (
-      '<div class="page timeline-page">' +
-        topbar({ back: '/elder/today' }) +
-        '<div class="page-head">' +
-          '<p class="eyebrow" data-live="date">' + Store.cnDate() + '</p>' +
-          '<h1>今天</h1>' +
-          '<p class="page-sub">按时间排好，不着急，一件一件来。</p>' +
+      '<div class="page sishi-page">' +
+        topbar({}) +
+        '<div class="page-head sishi-head">' +
+          '<p class="eyebrow">四时 · 梅兰竹菊</p>' +
+          '<h1>四时，各有一处。</h1>' +
+          '<p class="page-sub">听曲、说话、安睡、听戏。想做什么，点一下。</p>' +
         '</div>' +
-        '<ol class="big-timeline">' + plan.map(bigItem).join('') + '</ol>' +
-        '<div class="anytime">' +
-          '<h2>随时可以做</h2>' +
-          '<div class="quick-row">' +
-            '<button class="quick-pill" data-action="pain-open"><span>' + icon('heart') + '</span>我疼</button>' +
-            '<button class="quick-pill" data-action="go" data-href="/elder/health"><span>' + icon('heart') + '</span>记一笔身体</button>' +
-            '<button class="quick-pill" data-action="go" data-href="/elder/memories"><span>' + icon('photo') + '</span>留个念想</button>' +
-          '</div>' +
+        '<div class="sishi-grid">' +
+          cards.map(function (c) {
+            return '<button class="sishi-card ' + c.key + '" data-action="go" data-href="' + c.href + '">' +
+              '<span class="sishi-ghost">' + c.char + '</span>' +
+              '<span class="sishi-top"><span class="sishi-seal">' + c.char + '</span><span class="sishi-season">' + c.season + '</span></span>' +
+              '<span class="sishi-copy"><b>' + c.title + '</b><i>' + c.sub + '</i></span>' +
+              '<span class="sishi-foot"><span>进去看看</span><span class="sishi-arrow">' + icon('chev') + '</span></span>' +
+            '</button>';
+          }).join('') +
         '</div>' +
+        '<p class="sishi-note">四时轮转，晚晴都在。</p>' +
       '</div>'
     );
-  }
-
-  function bigItem(item) {
-    var status = item.status === 'done' ? '已完成' : item.status === 'now' ? '现在' : '待办';
-    var inner =
-      '<span class="bt-time">' + item.time + '</span>' +
-      '<span class="bt-dot ' + item.type + '">' + icon(item.icon) + '</span>' +
-      '<span class="bt-body"><b>' + esc(item.title) + '</b><i>' + esc(item.sub) + '</i></span>' +
-      '<span class="bt-status ' + item.status + '">' + status + '</span>';
-    if (item.type === 'med') {
-      return '<li class="bt-item ' + item.status + '">' +
-        '<button class="bt-hit" data-action="open-dose" data-med="' + item.dose.medId + '" data-time="' + item.dose.time + '" data-dk="' + item.dose.dk + '">' + inner + '</button>' +
-        (!item.dose.taken ? '<button class="btn tiny" data-action="take-dose" data-med="' + item.dose.medId + '" data-time="' + item.dose.time + '" data-dk="' + item.dose.dk + '">已吃</button>' : '') +
-      '</li>';
-    }
-    return '<li class="bt-item ' + item.status + '"><button class="bt-hit" data-action="go" data-href="' + (item.href || '#/elder/today') + '">' + inner + '</button></li>';
   }
 
   /* ---------- 老人端：听曲 ---------- */
@@ -476,8 +464,8 @@
     var slot = hour < 5 ? '夜深' : hour < 11 ? '晨起' : hour < 18 ? '午后' : '睡前';
     return (
       '<div class="page music-page">' +
-        topbar({ back: '/elder/today' }) +
-        '<div class="page-head compact"><p class="eyebrow">听曲 · ' + slot + '</p><h1>此刻，听一段。</h1></div>' +
+        topbar({ back: '/elder/sishi' }) +
+        '<div class="page-head compact"><p class="eyebrow">梅 · 听曲 · ' + slot + '</p><h1>此刻，听一段。</h1><p class="page-sub">三段现场合成，每一次都不太一样。</p></div>' +
         '<div class="scroll-card">' +
           '<div class="scroll-roller top"></div>' +
           '<div class="scroll-art"><img src="assets/music.jpg" alt="" />' +
@@ -517,17 +505,53 @@
     );
   }
 
-  /* ---------- 老人端：陪聊 ---------- */
+  /* ---------- 老人端：小婉 ---------- */
+  var CAT_SVG =
+    '<svg class="cat-svg" viewBox="0 0 120 120" fill="none" aria-hidden="true">' +
+      '<path d="M22 46c-3-14 0-25 5-32 8 5 14 12 18 20z" fill="#F2E3CC"/>' +
+      '<path d="M27 38c-2-8 0-14 3-18 4 3 7 8 9 12z" fill="#E5AC8F"/>' +
+      '<path d="M98 46c3-14 0-25-5-32-8 5-14 12-18 20z" fill="#E8A15C"/>' +
+      '<path d="M93 38c2-8 0-14-3-18-4 3-7 8-9 12z" fill="#D98F4E"/>' +
+      '<ellipse cx="60" cy="60" rx="32" ry="29" fill="#F6E7D4"/>' +
+      '<path d="M73 42c8 1 14 7 15 16-6 3-13 3-18-1-4-4-4-11 3-15z" fill="#E8A15C" opacity=".55"/>' +
+      '<path d="M46 36c6-3 13-4 19-2-6 3-13 4-19 2z" fill="#E8A15C" opacity=".45"/>' +
+      '<ellipse cx="48" cy="60" rx="3.6" ry="4.3" fill="#2A2622"/>' +
+      '<ellipse cx="72" cy="60" rx="3.6" ry="4.3" fill="#2A2622"/>' +
+      '<circle cx="49.4" cy="58.4" r="1.2" fill="#FFF8ED"/>' +
+      '<circle cx="73.4" cy="58.4" r="1.2" fill="#FFF8ED"/>' +
+      '<circle cx="38" cy="69" r="4.6" fill="#E9B27C" opacity=".45"/>' +
+      '<circle cx="82" cy="69" r="4.6" fill="#E9B27C" opacity=".45"/>' +
+      '<path d="M57.6 67h4.8L60 69.9z" fill="#C97B5E"/>' +
+      '<path d="M60 70.6c-1.4 2.6-5.4 2.6-7 .4M60 70.6c1.4 2.6 5.4 2.6 7 .4" stroke="#8C5C46" stroke-width="2" stroke-linecap="round"/>' +
+      '<path d="M30 61c-6-1.5-11-1.5-16 0M31 67c-5 1-9.5 3-13 6" stroke="#B99B78" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M90 61c6-1.5 11-1.5 16 0M89 67c5 1 9.5 3 13 6" stroke="#B99B78" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>' +
+      '<path d="M22 120c2-21 17-32 38-32s36 11 38 32z" fill="#3E6B57"/>' +
+      '<path d="M52 88h16l-3 9h-10z" fill="#F3E4CB"/>' +
+      '<path d="M42 92c11 5 25 5 36 0l-2 8c-10 4-22 4-32 0z" fill="#8A6248"/>' +
+      '<circle cx="60" cy="103" r="5.2" fill="#E7B27E"/>' +
+      '<path d="M56.8 103h6.4" stroke="#8A6432" stroke-width="1.4" stroke-linecap="round"/>' +
+      '<circle cx="60" cy="105.6" r="1.2" fill="#8A6432"/>' +
+      '<path d="M38 38c0-13 9.6-21 22-21s22 8 22 21z" fill="#35574B"/>' +
+      '<rect x="34.5" y="31" width="51" height="7" rx="3.5" fill="#24382F"/>' +
+      '<path d="M39 34.5h42" stroke="#A77B58" stroke-width="1.3" opacity=".85"/>' +
+      '<path d="M60 17.5v-2" stroke="#A77B58" stroke-width="1.6"/>' +
+      '<circle cx="60" cy="11.5" r="3.6" fill="#8A6248"/>' +
+    '</svg>';
+
+  function catAvatar(cls) {
+    return '<span class="cat-avatar ' + (cls || '') + '">' + CAT_SVG + '</span>';
+  }
+
   function viewChat() {
     var messages = App.data.chat || [];
     var speechOn = App.data.settings.speech;
     return (
       '<div class="page chat-page">' +
-        topbar({ back: '/elder/today', right: '<button class="chip' + (speechOn ? ' on' : '') + '" data-action="toggle-speech">朗读 ' + (speechOn ? '开' : '关') + '</button>' }) +
+        topbar({ back: '/elder/sishi', right: '<button class="chip' + (speechOn ? ' on' : '') + '" data-action="toggle-speech">朗读 ' + (speechOn ? '开' : '关') + '</button>' }) +
         '<div class="chat-layout">' +
           '<aside class="chat-persona">' +
-            '<div class="persona-avatar"><span>安</span></div>' +
-            '<h1>老安</h1>' +
+            '<div class="persona-avatar cat">' + catAvatar('lg') + '</div>' +
+            '<h1>小婉</h1>' +
             '<p>在呢，慢慢说</p>' +
             '<div class="dialect-row">' +
               [['mandarin', '普通话'], ['cantonese', '粤语'], ['sichuan', '四川话']].map(function (d) {
@@ -540,7 +564,7 @@
             '<div class="chat-stream" id="chat-stream">' +
               (messages.length ? messages.map(chatBubble).join('') :
                 '<div class="chat-hello"><p>' + esc(Chat.greeting(dialect())) + '</p></div>') +
-              (App.chatPending ? '<div class="bubble-row bot"><span class="bubble-avatar">' + seal('seal-xs') + '</span><div class="bubble typing"><i></i><i></i><i></i></div></div>' : '') +
+              (App.chatPending ? '<div class="bubble-row bot"><span class="bubble-avatar">' + catAvatar('xs') + '</span><div class="bubble typing"><i></i><i></i><i></i></div></div>' : '') +
             '</div>' +
             '<div class="chat-topics">' +
               Chat.topics(dialect()).map(function (t) {
@@ -562,41 +586,39 @@
     if (m.role === 'user') {
       return '<div class="bubble-row me"><div class="bubble me">' + esc(m.text) + '</div></div>';
     }
-    return '<div class="bubble-row bot"><span class="bubble-avatar">' + seal('seal-xs') + '</span><div class="bubble bot">' + esc(m.text) + '</div></div>';
+    return '<div class="bubble-row bot"><span class="bubble-avatar">' + catAvatar('xs') + '</span><div class="bubble bot">' + esc(m.text) + '</div></div>';
   }
 
   /* ---------- 老人端：我的 ---------- */
+  function fontLabel(value) {
+    if (value <= 94) return '小一点';
+    if (value <= 108) return '刚刚好';
+    if (value <= 122) return '大一些';
+    return '很大';
+  }
+
   function viewMe() {
     var s = App.data.settings;
-    var season = seasonInfo();
+    var scale = s.fontScale || 100;
     return (
       '<div class="page me-page">' +
         topbar({}) +
         '<div class="profile-card">' +
           '<div class="profile-avatar">' + esc((App.data.profile.name || '王').slice(0, 1)) + '</div>' +
-          '<div class="profile-body"><h2>' + esc(App.data.profile.name) + '</h2><p>' + App.data.profile.age + ' 岁 · 爱听戏</p></div>' +
+          '<div class="profile-body"><h2>' + esc(App.data.profile.name) + '</h2><p>' + App.data.profile.age + ' 岁 · 爱听戏，也爱听小婉说话</p></div>' +
           '<button class="chip" data-action="role-switch">切换家人端</button>' +
         '</div>' +
         '<section class="setting-card">' +
-          '<div class="setting-head"><h3>我的四时</h3><span>换一套颜色，日子也换个心情</span></div>' +
-          '<div class="season-row">' +
-            SEASON_KEYS.map(function (key) {
-              var item = Store.SEASONS[key];
-              return '<button class="season-btn' + (season.key === key ? ' on' : '') + '" data-action="season" data-value="' + key + '">' +
-                '<span>' + item.char + '</span><b>' + item.name + '</b></button>';
-            }).join('') +
-          '</div>' +
-        '</section>' +
-        '<section class="setting-card">' +
-          '<div class="setting-row"><div class="setting-label">字号</div><div class="setting-sub">拖住圆点左右拉，A 越大字越大</div></div>' +
+          '<div class="setting-row"><div class="setting-label">字号</div><div class="setting-sub">拖住拉环，调到眼睛舒服为止</div></div>' +
           '<div class="font-slider">' +
             '<span class="fs-cap min">A</span>' +
-            '<input id="font-range" type="range" min="90" max="130" step="1" value="' + (s.fontScale || 100) + '" />' +
+            '<input id="font-range" type="range" min="90" max="135" step="1" value="' + scale + '" aria-label="调整字号" />' +
             '<span class="fs-cap max">A</span>' +
           '</div>' +
+          '<div class="font-scale-note"><span class="font-dot"></span><b id="font-value">' + fontLabel(scale) + '</b><span id="font-percent">' + scale + '%</span></div>' +
         '</section>' +
         '<section class="setting-card">' +
-          '<div class="setting-row"><div><div class="setting-label">老安的口音</div><div class="setting-sub">普通话、粤语、四川话</div></div></div>' +
+          '<div class="setting-row"><div><div class="setting-label">小婉的口音</div><div class="setting-sub">普通话、粤语、四川话</div></div></div>' +
           '<div class="dialect-row">' +
             [['mandarin', '普通话'], ['cantonese', '粤语'], ['sichuan', '四川话']].map(function (d) {
               return '<button class="chip' + (s.dialect === d[0] ? ' on' : '') + '" data-action="dialect" data-value="' + d[0] + '">' + d[1] + '</button>';
@@ -609,62 +631,356 @@
           '<button class="link-row" data-action="go" data-href="/elder/health"><span>' + icon('heart') + '身体记录</span>' + icon('chev') + '</button>' +
           '<button class="link-row" data-action="go" data-href="/elder/memories"><span>' + icon('photo') + '我的回忆</span>' + icon('chev') + '</button>' +
           '<button class="link-row" data-action="go" data-href="/elder/story"><span>' + icon('story') + '老故事</span>' + icon('chev') + '</button>' +
-          '<button class="link-row" data-action="about"><span>' + icon('leaf') + '关于四时安</span>' + icon('chev') + '</button>' +
+          '<button class="link-row" data-action="about"><span>' + icon('leaf') + '关于晚晴</span>' + icon('chev') + '</button>' +
         '</section>' +
         '<button class="btn ghost danger" data-action="reset">清空演示数据</button>' +
-        '<p class="fineprint">四时安 · 演示版<br/>记录只存在这台设备上</p>' +
+        '<p class="fineprint">晚晴 · 演示版<br/>记录只存在这台设备上</p>' +
       '</div>'
     );
   }
 
   /* ---------- 老人端：睡眠 ---------- */
-  function viewSleep() {
-    if (App.sleeping) {
+  /* ---------- 老人端：竹 · 安睡 ---------- */
+  var SLEEP_SCENES = [
+    { id: 'moon', name: '月下竹影', sub: '月亮挂在竹梢上，风很轻。' },
+    { id: 'rain', name: '雨落窗棂', sub: '雨点轻轻敲窗，一下，又一下。' },
+    { id: 'sea', name: '海上月出', sub: '一浪一浪，慢慢退回去。' }
+  ];
+
+  var SLEEP_SOUNDS = [
+    { id: 'rain', name: '雨声', sub: '细细的雨' },
+    { id: 'wave', name: '海浪', sub: '一浪一浪' },
+    { id: 'pine', name: '竹风', sub: '风吹竹林' }
+  ];
+
+  function sceneInfo(id) {
+    for (var i = 0; i < SLEEP_SCENES.length; i += 1) {
+      if (SLEEP_SCENES[i].id === id) return SLEEP_SCENES[i];
+    }
+    return SLEEP_SCENES[0];
+  }
+
+  function sceneArt(kind) {
+    var k = kind || 'moon';
+    if (k === 'rain') {
       return (
-        '<div class="sleep-page sleeping">' +
-          '<div class="sleep-moon"></div>' +
-          '<h1>晚安，' + esc(App.data.profile.name) + '。</h1>' +
-          '<p>灯关小一点，慢慢睡。</p>' +
-          '<button class="btn ghost small sleep-help" data-action="sleep-help">需要帮忙？</button>' +
-          '<button class="sleep-wake" data-action="sleep-wake">我醒了</button>' +
+        '<div class="scene scene-rain" aria-hidden="true">' +
+          '<div class="rain-fall"></div>' +
+          '<div class="rain-window"><i></i><i></i><i></i><i></i></div>' +
+          '<div class="rain-sill"></div>' +
         '</div>'
       );
     }
-    var log = (App.data.sleep || [])[0];
+    if (k === 'sea') {
+      return (
+        '<div class="scene scene-sea" aria-hidden="true">' +
+          '<div class="sea-moon"></div>' +
+          '<div class="sea-shine"></div>' +
+          '<svg class="sea-waves" viewBox="0 0 400 140" preserveAspectRatio="none">' +
+            '<path class="wave w1" d="M0 52c34-14 66 14 100 6s66-26 100-16 66 26 100 18 66-24 100-18v98H0z"/>' +
+            '<path class="wave w2" d="M0 78c38-16 72 12 110 4s72-24 110-14 72 24 110 16 50-14 70-12v68H0z"/>' +
+            '<path class="wave w3" d="M0 102c44-12 84 10 128 4s84-18 128-10 84 18 144 12v32H0z"/>' +
+          '</svg>' +
+        '</div>'
+      );
+    }
     return (
-      '<div class="page sleep-page">' +
-        '<div class="sleep-top">' +
-          '<button class="back-btn light" data-action="go" data-href="/elder/today">' + icon('back') + '<span>返回</span></button>' +
-          '<span class="sleep-brand">四时安 · 睡吧</span>' +
-          '<button class="chip" data-action="sleep-log">' + (log ? '昨晚记录' : '记昨晚') + '</button>' +
-        '</div>' +
-        '<div class="sleep-hero">' +
-          '<div class="sleep-moon"></div>' +
-          '<p class="eyebrow">' + Store.cnDate() + '</p>' +
-          '<h1>该歇了。</h1>' +
-          '<p class="sleep-sub">不检测睡眠，只陪您把灯关小。</p>' +
-          '<button class="btn sleep-btn" data-action="sleep-start">睡吧</button>' +
-        '</div>' +
-        '<div class="sleep-sounds">' +
-          '<h3>听点什么</h3>' +
-          '<div class="sound-grid">' +
-            [['rain', '雨声', '细细的雨'], ['wave', '海浪', '一浪一浪'], ['pine', '竹风', '风吹竹林']].map(function (s) {
-              return '<button class="sound-card' + (App.ambienceKind === s[0] ? ' on' : '') + '" data-action="sleep-sound" data-kind="' + s[0] + '">' +
-                '<span>' + icon('music') + '</span><b>' + s[1] + '</b><i>' + s[2] + '</i></button>';
-            }).join('') +
-          '</div>' +
-        '</div>' +
-        '<div class="sleep-breath">' +
-          '<div><h3>睡不着？</h3><p>跟着圆圈慢慢呼吸，4 秒吸、7 秒停、8 秒呼。</p></div>' +
-          '<button class="btn ghost" data-action="breath-open">慢呼吸</button>' +
-        '</div>' +
-        (log ? '<div class="sleep-last">昨晚：' + esc(log.quality) + ' · 醒 ' + esc(log.wakeups) + ' 次 · ' + esc(log.dreams) + '</div>' : '') +
+      '<div class="scene scene-moon" aria-hidden="true">' +
+        '<div class="moon-orb"></div>' +
+        '<div class="moon-cloud c1"></div>' +
+        '<div class="moon-cloud c2"></div>' +
+        '<svg class="bamboo-silhouette" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice">' +
+          '<path d="M52 240V66M76 240V34M104 240V96" stroke="#2F5541" stroke-width="9" stroke-linecap="round"/>' +
+          '<path d="M52 150c-18-6-30-18-36-34M76 112c16-10 26-24 30-42M104 168c18-4 30-12 38-24M76 176c-16-4-28-12-36-24" stroke="#2F5541" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M40 116c-12-10-18-22-18-36 14 2 26 12 30 26M106 70c4-16 14-26 28-30-2 16-10 28-24 34M142 144c12-6 24-6 34 0-10 10-22 12-34 6" fill="#2F5541" opacity=".7"/>' +
+          '<path d="M0 214c60-18 120-14 180 2s140 18 220-4v28H0z" fill="#2F5541" opacity=".22"/>' +
+        '</svg>' +
+        '<div class="scene-ground"></div>' +
       '</div>'
     );
   }
 
-  function viewBreathPage() {
-    return '<div class="page breath-page">' + topbar({ back: '/elder/sleep' }) + '<div class="breath-stage" id="breath-stage"><div class="breath-circle"><span id="breath-text">吸气</span></div><p>跟着圆圈，慢慢来</p><button class="btn ghost" data-action="breath-open">开始</button></div></div>';
+  function sleepTimerLabel() {
+    if (!App.sleepTimerEnd) return App.ambienceKind ? '一直放着' : (App.sleeping ? '安静睡' : '还没开声音');
+    var minutes = Math.max(0, Math.ceil((App.sleepTimerEnd - Date.now()) / 60000));
+    return '还有 ' + minutes + ' 分钟';
+  }
+
+  function viewSleep() {
+    var scene = sceneInfo(App.data.settings.sleepScene || 'moon');
+    var log = (App.data.sleep || [])[0];
+    if (App.sleeping) {
+      var soundName = App.ambienceKind ? (App.ambienceKind === 'rain' ? '雨声' : App.ambienceKind === 'wave' ? '海浪' : '竹风') : '安静';
+      return (
+        '<div class="sleep-mode">' +
+          '<div class="sleep-mode-scene">' + sceneArt(scene.id) + '</div>' +
+          '<div class="sleep-mode-body">' +
+            '<p class="eyebrow">竹 · 安睡</p>' +
+            '<h1>晚安，' + esc(App.data.profile.name) + '。</h1>' +
+            '<p class="sleep-mode-sub">' + esc(scene.sub) + '<br/>' + soundName + '陪着您，慢慢睡。</p>' +
+            '<div class="sleep-mode-timer" id="sleep-left">' + sleepTimerLabel() + '</div>' +
+            '<div class="sleep-mode-actions">' +
+              '<button class="btn ghost small" data-action="sleep-help">需要帮忙？</button>' +
+              '<button class="sleep-wake" data-action="sleep-wake">我醒了</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>'
+      );
+    }
+    return (
+      '<div class="page sleep-page">' +
+        topbar({ back: '/elder/sishi', right: '<button class="chip" data-action="sleep-log">' + (log ? '昨晚记录' : '记昨晚') + '</button>' }) +
+        '<div class="page-head compact sleep-head"><p class="eyebrow">竹 · 安睡</p><h1>把灯关小，慢慢睡。</h1><p class="page-sub">不检测睡眠。听点声音，跟着呼吸，松下来就好。</p></div>' +
+        '<div class="sleep-hero-card">' +
+          '<div class="sleep-scene">' + sceneArt(scene.id) + '</div>' +
+          '<div class="sleep-hero-copy">' +
+            '<p class="eyebrow">今晚 · ' + Store.cnDate() + '</p>' +
+            '<h2>' + esc(scene.name) + '</h2>' +
+            '<p>' + esc(scene.sub) + '</p>' +
+            '<div class="sleep-hero-actions">' +
+              '<button class="btn primary" data-action="sleep-start">睡吧，陪我一会儿</button>' +
+              '<button class="btn ghost" data-action="sleep-log">' + (log ? '看昨晚记录' : '记昨晚') + '</button>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<section class="sleep-block">' +
+          '<div class="block-head"><h2>今晚的画面</h2><span>换一个，心里静一点</span></div>' +
+          '<div class="scene-picker">' +
+            SLEEP_SCENES.map(function (s) {
+              return '<button class="scene-chip' + (scene.id === s.id ? ' on' : '') + '" data-action="sleep-scene" data-kind="' + s.id + '">' +
+                '<span class="scene-thumb">' + sceneArt(s.id) + '</span><b>' + s.name + '</b></button>';
+            }).join('') +
+          '</div>' +
+        '</section>' +
+        '<section class="sleep-block">' +
+          '<div class="block-head"><h2>助眠声景</h2><span>雨声、海浪、竹风，现场生成</span></div>' +
+          '<div class="sound-grid">' +
+            SLEEP_SOUNDS.map(function (s) {
+              return '<button class="sound-card' + (App.ambienceKind === s.id ? ' on' : '') + '" data-action="sleep-sound" data-kind="' + s.id + '">' +
+                '<span>' + icon(s.id === 'wave' ? 'wave' : 'music') + '</span><b>' + s.name + '</b><i>' + s.sub + '</i></button>';
+            }).join('') +
+          '</div>' +
+          '<div class="timer-row"><span>定时关闭</span>' +
+            [15, 30, 60].map(function (m) {
+              return '<button class="chip' + (App.sleepTimerMinutes === m ? ' on' : '') + '" data-action="sleep-timer" data-min="' + m + '">' + m + ' 分钟</button>';
+            }).join('') +
+            '<button class="chip' + (!App.sleepTimerMinutes ? ' on' : '') + '" data-action="sleep-timer" data-min="0">一直放着</button>' +
+          '</div>' +
+        '</section>' +
+        '<section class="sleep-block">' +
+          '<div class="block-head"><h2>呼吸与放松</h2><span>跟着做，不用使劲</span></div>' +
+          '<div class="relax-list">' +
+            '<button class="relax-card" data-action="relax-breath" data-kind="478">' +
+              '<span class="relax-num">4·7·8</span>' +
+              '<span class="relax-copy"><b>慢慢呼吸</b><i>吸 4 秒，停 7 秒，呼 8 秒</i></span>' +
+              '<span class="relax-go">开始</span>' +
+            '</button>' +
+            '<button class="relax-card" data-action="relax-breath" data-kind="446">' +
+              '<span class="relax-num">4·4·6</span>' +
+              '<span class="relax-copy"><b>轻一点呼吸</b><i>吸 4 秒，停 4 秒，呼 6 秒</i></span>' +
+              '<span class="relax-go">开始</span>' +
+            '</button>' +
+            '<button class="relax-card scan" data-action="relax-scan">' +
+              '<span class="relax-num">' + icon('scan') + '</span>' +
+              '<span class="relax-copy"><b>身体扫描</b><i>跟着声音，从头顶松到脚趾</i></span>' +
+              '<span class="relax-go">开始</span>' +
+            '</button>' +
+          '</div>' +
+        '</section>' +
+        '<section class="sleep-block">' +
+          '<div class="block-head"><h2>昨晚睡得怎么样</h2><button class="chip" data-action="sleep-log">' + (log ? '再记一次' : '记一下') + '</button></div>' +
+          (log
+            ? '<div class="sleep-record"><b>' + esc(log.quality) + '</b><span>醒 ' + esc(log.wakeups) + ' 次 · ' + esc(log.dreams) + '</span><i>' + esc(log.dk) + '</i></div>'
+            : '<p class="muted">三个小问题：睡得好不好、做没做梦、醒了几次。</p>') +
+        '</section>' +
+        '<section class="sleep-block">' +
+          '<div class="block-head"><h2>还想听点别的</h2><span>在新页面打开</span></div>' +
+          '<div class="external-list">' +
+            '<a class="external-row" href="https://search.bilibili.com/all?keyword=%E5%8A%A9%E7%9C%A0%E9%9B%A8%E5%A3%B0" target="_blank" rel="noopener">' +
+              '<span class="external-badge">B</span><span class="external-copy"><b>B 站 · 助眠雨声</b><i>真实的雨声、白噪音视频</i></span>' + icon('chev') +
+            '</a>' +
+            '<a class="external-row" href="https://www.ximalaya.com/search/%E5%8A%A9%E7%9C%A0" target="_blank" rel="noopener">' +
+              '<span class="external-badge warm">喜</span><span class="external-copy"><b>喜马拉雅 · 助眠电台</b><i>人声引导、睡前故事</i></span>' + icon('chev') +
+            '</a>' +
+          '</div>' +
+          '<p class="external-note">外部内容，会在新页面打开。看完按返回，就回到晚晴。</p>' +
+        '</section>' +
+      '</div>'
+    );
+  }
+
+  /* ---------- 老人端：菊 · 听戏 ---------- */
+  var OPERA_CHANNELS = [
+    {
+      id: 'jingju', char: '京', name: '京剧', en: 'JINGJU OPERA',
+      piece: '皮黄 · 一段', desc: '生旦净丑，锣鼓一响，戏就开了。',
+      file: 'assets/opera/opera-c.mp3', credit: 'xserra · CC BY 4.0',
+      lines: []
+    },
+    {
+      id: 'huangmei', char: '黄', name: '黄梅戏', en: 'HUANGMEI OPERA',
+      piece: '天仙配 · 树上的鸟儿成双对', desc: '采茶调出身，词好懂，腔软糯。',
+      file: '', credit: '',
+      lines: ['树上的鸟儿成双对，', '绿水青山带笑颜。']
+    },
+    {
+      id: 'yueju', char: '越', name: '越剧', en: 'YUEJU OPERA',
+      piece: '梁祝 · 十八相送', desc: '吴侬软语，多是才子佳人。',
+      file: '', credit: '',
+      lines: ['书房门前一枝梅，', '树上鸟儿对打对。']
+    },
+    {
+      id: 'kunqu', char: '昆', name: '昆曲', en: 'KUNQU OPERA',
+      piece: '牡丹亭 · 游园', desc: '水磨腔，一个字能转出几个弯。',
+      file: '', credit: '',
+      lines: ['原来姹紫嫣红开遍，', '似这般都付与断井颓垣。']
+    },
+    {
+      id: 'live', char: '拾', name: '戏台拾音', en: 'FIELD RECORDING',
+      piece: '开锣 · 过门', desc: '台下现场，锣鼓点、叫好声，都在里头。',
+      file: 'assets/opera/opera-a.mp3', file2: 'assets/opera/opera-b.mp3',
+      credit: 'thegreatbelow、bodawei · CC0', lines: []
+    }
+  ];
+
+  function currentOpera() {
+    for (var i = 0; i < OPERA_CHANNELS.length; i += 1) {
+      if (OPERA_CHANNELS[i].id === App.operaId) return OPERA_CHANNELS[i];
+    }
+    return OPERA_CHANNELS[0];
+  }
+
+  function operaFile() {
+    var channel = currentOpera();
+    if (channel.id === 'live') return App.operaLive === 1 ? channel.file2 : channel.file;
+    return channel.file;
+  }
+
+  var operaAudio = null;
+
+  function ensureOperaAudio() {
+    if (operaAudio) return operaAudio;
+    operaAudio = new root.Audio();
+    operaAudio.preload = 'metadata';
+    operaAudio.addEventListener('timeupdate', function () {
+      var bar = document.getElementById('opera-progress');
+      var time = document.getElementById('opera-time');
+      if (!bar || !time) return;
+      var total = operaAudio.duration || 38;
+      bar.style.width = Math.min(100, (operaAudio.currentTime / total) * 100) + '%';
+      time.textContent = formatSeconds(operaAudio.currentTime);
+    });
+    operaAudio.addEventListener('ended', function () {
+      App.operaPlaying = false;
+      render();
+    });
+    return operaAudio;
+  }
+
+  function stopOpera() {
+    if (!operaAudio) return;
+    try {
+      operaAudio.pause();
+      operaAudio.currentTime = 0;
+    } catch (e) {}
+    App.operaPlaying = false;
+  }
+
+  function toggleOpera() {
+    var file = operaFile();
+    if (!file) {
+      toast('这一折的音源还在置办，先听听戏文');
+      return;
+    }
+    var audio = ensureOperaAudio();
+    if (App.operaPlaying && !audio.paused) {
+      audio.pause();
+      App.operaPlaying = false;
+      render();
+      return;
+    }
+    var target = new URL(file, root.location.href).href;
+    if (audio.src !== target) {
+      audio.src = file;
+      audio.currentTime = 0;
+    }
+    App.operaPlaying = true;
+    var promise = audio.play();
+    if (promise && promise.catch) {
+      promise.catch(function () {
+        App.operaPlaying = false;
+        toast('这台设备暂时放不出声音');
+        render();
+      });
+    }
+    render();
+  }
+
+  function formatSeconds(seconds) {
+    var s = Math.max(0, Math.ceil(seconds));
+    var m = Math.floor(s / 60);
+    var rest = s % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (rest < 10 ? '0' : '') + rest;
+  }
+
+  function viewOpera() {
+    var channel = currentOpera();
+    var playing = !!App.operaPlaying;
+    var file = operaFile();
+    var playIcon = playing
+      ? '<span class="pause-bars"><i></i><i></i></span>'
+      : '<span class="play-tri"></span>';
+    var searchUrl = 'https://search.bilibili.com/all?keyword=' + encodeURIComponent(channel.name + ' ' + channel.piece);
+    return (
+      '<div class="page opera-page">' +
+        topbar({ back: '/elder/sishi' }) +
+        '<div class="page-head compact"><p class="eyebrow">菊 · 听戏</p><h1>锣鼓一响，戏就开了。</h1><p class="page-sub">四段戏，慢慢听。听不懂词，就看字幕。</p></div>' +
+        '<div class="opera-genres">' +
+          OPERA_CHANNELS.map(function (item) {
+            return '<button class="opera-chip' + (item.id === channel.id ? ' on' : '') + '" data-action="opera-genre" data-id="' + item.id + '">' +
+              '<i>' + item.char + '</i><span>' + item.name + '</span></button>';
+          }).join('') +
+        '</div>' +
+        '<div class="opera-stage">' +
+          '<div class="opera-disc' + (playing ? ' spin' : '') + '">' +
+            '<img src="assets/music.jpg" alt="" />' +
+            '<span class="opera-label">' + channel.char + '</span>' +
+          '</div>' +
+          '<div class="opera-copy">' +
+            '<p class="eyebrow">' + esc(channel.name) + ' · ' + esc(channel.en) + '</p>' +
+            '<h2>' + esc(channel.piece) + '</h2>' +
+            '<p class="opera-desc">' + esc(channel.desc) + '</p>' +
+            (channel.lines && channel.lines.length
+              ? '<blockquote class="opera-lines">' + channel.lines.map(function (line) { return '<p>' + line + '</p>'; }).join('') + '</blockquote>'
+              : '') +
+            (file
+              ? '<div class="opera-player">' +
+                  '<button class="opera-play' + (playing ? ' on' : '') + '" data-action="opera-toggle" aria-label="播放戏曲">' + playIcon + '</button>' +
+                  '<div class="opera-trackbar">' +
+                    '<div class="opera-progress"><i id="opera-progress"></i></div>' +
+                    '<span class="opera-time" id="opera-time">00:00</span>' +
+                  '</div>' +
+                '</div>'
+              : '<div class="opera-pending"><span>这一折的音源还在置办。</span>' +
+                  '<button class="btn ghost small" data-action="opera-read">听戏文</button></div>') +
+            (channel.credit ? '<p class="opera-credit">录音：' + esc(channel.credit) + '</p>' : '') +
+            '<a class="opera-search" href="' + searchUrl + '" target="_blank" rel="noopener">去 B 站找这一折 ' + icon('chev') + '</a>' +
+          '</div>' +
+        '</div>' +
+        (channel.id === 'live'
+          ? '<div class="opera-tracks">' +
+              [0, 1].map(function (i) {
+                var on = App.operaLive === i;
+                return '<button class="opera-track' + (on ? ' on' : '') + '" data-action="opera-live" data-index="' + i + '">' +
+                  '<span class="opera-track-no">0' + (i + 1) + '</span>' +
+                  '<span class="opera-track-name">' + (i === 0 ? '第一段 · 开锣' : '第二段 · 过门') + '<i>戏台现场拾音</i></span>' +
+                  '<span class="opera-track-go">' + (on && playing ? '正在放' : '听这段') + '</span></button>';
+              }).join('') +
+            '</div>'
+          : '') +
+        '<p class="opera-note">京剧与戏台拾音来自开放授权录音，是现场片段，不是名家唱片。黄梅戏、越剧、昆曲先看戏文、听介绍，点上面的按钮去 B 站看全本。</p>' +
+      '</div>'
+    );
   }
 
   /* ---------- 老人端：身体 ---------- */
@@ -765,7 +1081,7 @@
           '<p class="eyebrow">' + s.era + '</p><h1>' + s.title + '</h1>' +
           '<p class="story-text">' + s.text + '</p>' +
           '<div class="story-actions">' +
-            '<button class="btn primary" data-action="story-play" data-id="' + id + '">' + icon('speaker') + ' 听老安讲</button>' +
+            '<button class="btn primary" data-action="story-play" data-id="' + id + '">' + icon('speaker') + ' 听小婉讲</button>' +
             '<button class="btn ghost" data-action="story-chat" data-id="' + id + '">接着聊</button>' +
           '</div>' +
         '</div>' +
@@ -789,7 +1105,7 @@
     return (
       '<div class="page child-page">' +
         topbar({ right: '<button class="chip" data-action="role-switch">长辈端</button>' }) +
-        '<div class="child-head"><p class="eyebrow">家人端 · 今天</p><h1>' + esc(App.data.profile.name) + '今天</h1><p class="page-sub">看一眼就好，不用一直盯着。</p></div>' +
+        '<div class="child-head"><p class="eyebrow">晚晴 · 家人</p><h1>' + esc(App.data.profile.name) + '今天</h1><p class="page-sub">看一眼就好，不用一直盯着。</p></div>' +
         '<section class="parent-card">' +
           '<div class="parent-avatar">' + esc((App.data.profile.name || '王').slice(0, 1)) + '</div>' +
           '<div class="parent-body"><b>' + esc(App.data.profile.name) + '</b><i>' + evesc(App.data.profile.relation) + ' · ' + App.data.profile.age + ' 岁</i></div>' +
@@ -881,13 +1197,13 @@
     return (
       '<div class="page child-page">' +
         topbar({ right: '<button class="chip" data-action="role-switch">长辈端</button>' }) +
-        '<div class="child-head"><p class="eyebrow">设置</p><h1>四时安</h1><p class="page-sub">切换身份，就能看到两端的同一份记录。</p></div>' +
+        '<div class="child-head"><p class="eyebrow">设置</p><h1>晚晴</h1><p class="page-sub">切换身份，就能看到两端的同一份记录。</p></div>' +
         '<div class="child-card">' +
           '<button class="link-row" data-action="role-switch"><span>切换到长辈端</span>' + icon('chev') + '</button>' +
-          '<button class="link-row" data-action="about"><span>关于四时安</span>' + icon('chev') + '</button>' +
+          '<button class="link-row" data-action="about"><span>关于晚晴</span>' + icon('chev') + '</button>' +
           '<button class="link-row" data-action="reset"><span>清空演示数据</span>' + icon('chev') + '</button>' +
         '</div>' +
-        '<p class="fineprint">演示版 · 记录存在这台设备上<br/>两端实时同步需在服务器版中实现。</p>' +
+        '<p class="fineprint">演示版 · 记录只存在这台设备上<br/>不接穿戴设备，不做诊断。</p>' +
       '</div>'
     );
   }
@@ -969,7 +1285,7 @@
     openSheet(
       sheetHead('给妈留句话', '她打开就能看到，字很大') +
       '<textarea id="note-text" class="sheet-textarea" placeholder="妈，今天按时吃药，晚上我给您打电话。"></textarea>' +
-      '<button class="btn primary wide" data-action="save-note">发给孩子</button>'
+      '<button class="btn primary wide" data-action="save-note">发过去，妈就能看到</button>'
     );
     root.setTimeout(function () {
       var el = document.getElementById('note-text');
@@ -1011,9 +1327,9 @@
 
   function openAbout() {
     openSheet(
-      sheetHead('关于四时安', '四季平安，按时安心') +
-      '<div class="about-brand">' + seal('seal-lg') + '<div><b>四时安</b><i>SISHI AN</i></div></div>' +
-      '<p class="sheet-comfort">四时安是一位懂古风、会聊天的数字老友。提醒吃药，陪您说话，遇事能喊人。</p>' +
+      sheetHead('关于晚晴', '四季平安，按时安心') +
+      '<div class="about-brand">' + seal('seal-lg') + '<div><b>晚晴</b><i>WANQING</i></div></div>' +
+      '<p class="sheet-comfort">晚晴陪着长辈过日子：提醒吃药，陪您说话，听曲听戏，睡前有雨声。遇事，一键喊人。</p>' +
       '<p class="fineprint">演示版 · 数据只存在这台设备上<br/>不接穿戴设备，不做诊断，不替代医生。</p>'
     );
   }
@@ -1136,7 +1452,7 @@
             '<div class="sos-sent">' + icon('check') + '</div>' +
             '<h2>小敏已经知道了</h2>' +
             '<p class="sos-location">' + esc(App.sosLocation) + '</p>' +
-            '<p class="sos-line">如果很急，直接拨下面的电话。老安在这儿陪着您。</p>' +
+            '<p class="sos-line">如果很急，直接拨下面的电话。晚晴在这儿陪着您。</p>' +
             '<div class="sos-calls"><a class="btn primary" href="tel:120">拨打 120</a><a class="btn ghost" href="tel:110">拨打 110</a></div>' +
             '<button class="btn ghost wide" data-action="close-reminder">我没事了</button>';
         }
@@ -1399,45 +1715,135 @@
     render();
   }
 
-  function startBreathOverlay() {
-    stopBreath();
+  function stopSleepTimer() {
+    if (App.sleepTimer) { root.clearTimeout(App.sleepTimer); App.sleepTimer = null; }
+    App.sleepTimerMinutes = 0;
+    App.sleepTimerEnd = 0;
+  }
+
+  function startSleepTimer(minutes) {
+    if (App.sleepTimer) { root.clearTimeout(App.sleepTimer); App.sleepTimer = null; }
+    App.sleepTimerMinutes = minutes;
+    if (!minutes) {
+      App.sleepTimerEnd = 0;
+      toast('不定时，放着睡');
+      render();
+      return;
+    }
+    App.sleepTimerEnd = Date.now() + minutes * 60000;
+    App.sleepTimer = root.setTimeout(function () {
+      App.sleepTimer = null;
+      App.sleepTimerMinutes = 0;
+      App.sleepTimerEnd = 0;
+      Sound.ambienceStop();
+      App.ambienceKind = '';
+      toast('时间到了，声音停了');
+      render();
+    }, minutes * 60000);
+    toast('已定 ' + minutes + ' 分钟');
+    render();
+  }
+
+  /* ---------- 呼吸与身体扫描 ---------- */
+  var RELAX_PATTERNS = {
+    '478': {
+      name: '4-7-8 呼吸',
+      hint: '4 秒吸气 · 7 秒停 · 8 秒呼气',
+      phases: [
+        { label: '吸气', seconds: 4, cls: 'inhale' },
+        { label: '停一停', seconds: 7, cls: 'hold' },
+        { label: '呼气', seconds: 8, cls: 'exhale' }
+      ]
+    },
+    '446': {
+      name: '4-4-6 呼吸',
+      hint: '4 秒吸气 · 4 秒停 · 6 秒呼气',
+      phases: [
+        { label: '吸气', seconds: 4, cls: 'inhale' },
+        { label: '停一停', seconds: 4, cls: 'hold' },
+        { label: '呼气', seconds: 6, cls: 'exhale' }
+      ]
+    }
+  };
+
+  var BODY_SCAN = [
+    { text: '找个舒服的姿势，闭上眼睛。', sec: 7 },
+    { text: '放松您的头，眉头松开。', sec: 9 },
+    { text: '放松眼睛，放松下巴。', sec: 9 },
+    { text: '放松脖子和肩膀。', sec: 9 },
+    { text: '放松两条胳膊。', sec: 9 },
+    { text: '放松双手，十指松开。', sec: 9 },
+    { text: '放松胸口，慢慢呼吸。', sec: 10 },
+    { text: '放松腰和肚子。', sec: 9 },
+    { text: '放松两条腿。', sec: 9 },
+    { text: '放松双脚，脚趾松开。', sec: 10 },
+    { text: '从头到脚，都松下来了。', sec: 9 }
+  ];
+
+  function startRelax(kind) {
+    stopRelax();
+    var isScan = kind === 'scan';
+    var pattern = RELAX_PATTERNS[kind] || null;
+    if (!isScan && !pattern) return;
+    App.relaxKind = kind;
+
     var el = document.createElement('div');
-    el.className = 'breath-overlay';
+    el.className = 'relax-overlay';
     el.innerHTML =
-      '<div class="breath-panel">' +
-        '<button class="sheet-close" data-action="breath-close" aria-label="关闭">' + icon('close') + '</button>' +
-        '<p class="eyebrow">慢呼吸</p>' +
-        '<div class="breath-orb" id="breath-orb"><span id="breath-label">吸气</span></div>' +
-        '<p class="breath-hint" id="breath-hint">4 秒吸气 · 7 秒停 · 8 秒呼气</p>' +
-        '<p class="breath-round" id="breath-round">第 1 / 4 轮</p>' +
+      '<div class="relax-panel">' +
+        '<button class="sheet-close" data-action="relax-close" aria-label="关闭">' + icon('close') + '</button>' +
+        '<p class="eyebrow">' + (isScan ? '身体扫描' : '慢呼吸') + '</p>' +
+        (isScan
+          ? '<div class="scan-stage"><span class="scan-count" id="scan-count">第 1 / ' + BODY_SCAN.length + ' 步</span>' +
+              '<p class="scan-text" id="scan-text">' + BODY_SCAN[0].text + '</p></div>' +
+              '<p class="relax-hint">跟着声音，不用使劲</p>'
+          : '<div class="breath-orb inhale" id="breath-orb"><span id="breath-label">吸气</span></div>' +
+              '<p class="relax-hint">' + pattern.hint + '</p>' +
+              '<p class="relax-round" id="relax-round">第 1 / 4 轮</p>') +
+        '<div class="relax-controls">' +
+          (isScan ? '<button class="btn ghost" data-action="relax-pause" id="relax-pause">暂停</button>' : '') +
+          (isScan ? '<button class="btn ghost" data-action="relax-skip" id="relax-skip">下一步</button>' : '') +
+          '<button class="btn ghost" data-action="relax-again" id="relax-again" hidden>再来四轮</button>' +
+          '<button class="btn primary" data-action="relax-close">结束</button>' +
+        '</div>' +
       '</div>';
     document.body.appendChild(el);
     root.requestAnimationFrame(function () { el.classList.add('open'); });
-    var phases = [
-      { label: '吸气', seconds: 4, cls: 'inhale' },
-      { label: '停一停', seconds: 7, cls: 'hold' },
-      { label: '呼气', seconds: 8, cls: 'exhale' }
-    ];
+
+    if (App.data.settings.sound) Sound.cue('soft', App.data.settings.volume);
+
+    if (isScan) {
+      initBodyScan(el);
+    } else {
+      initBreath(el, pattern);
+    }
+  }
+
+  function initBreath(el, pattern) {
+    var orb = el.querySelector('#breath-orb');
+    var label = el.querySelector('#breath-label');
+    var roundEl = el.querySelector('#relax-round');
+    var again = el.querySelector('#relax-again');
     var phase = 0;
     var round = 1;
     var timer = null;
-    var orb = el.querySelector('#breath-orb');
-    var label = el.querySelector('#breath-label');
-    var roundEl = el.querySelector('#breath-round');
+    var done = false;
 
     function step() {
-      var p = phases[phase];
+      var p = pattern.phases[phase];
       label.textContent = p.label;
       orb.className = 'breath-orb ' + p.cls;
       timer = root.setTimeout(function () {
         phase += 1;
-        if (phase >= phases.length) {
+        if (phase >= pattern.phases.length) {
           phase = 0;
           round += 1;
           if (round > 4) {
+            done = true;
             label.textContent = '好了';
             orb.className = 'breath-orb done';
             roundEl.textContent = '四轮完成，慢慢睁开眼睛';
+            again.hidden = false;
             return;
           }
           roundEl.textContent = '第 ' + round + ' / 4 轮';
@@ -1445,9 +1851,11 @@
         step();
       }, p.seconds * 1000);
     }
+
     step();
-    App.breath = {
+    App.relax = {
       el: el,
+      kind: 'breath',
       stop: function () {
         if (timer) root.clearTimeout(timer);
         if (el.parentNode) el.parentNode.removeChild(el);
@@ -1455,8 +1863,98 @@
     };
   }
 
-  function stopBreath() {
-    if (App.breath) { App.breath.stop(); App.breath = null; }
+  function initBodyScan(el) {
+    var textEl = el.querySelector('#scan-text');
+    var countEl = el.querySelector('#scan-count');
+    var pauseBtn = el.querySelector('#relax-pause');
+    var skipBtn = el.querySelector('#relax-skip');
+    var index = 0;
+    var paused = false;
+    var done = false;
+    var timer = null;
+
+    function speakCurrent() {
+      if (!App.data.settings.speech) return;
+      Sound.speak(BODY_SCAN[index].text, {
+        dialect: dialect(),
+        rate: 0.78,
+        volume: App.data.settings.volume
+      });
+    }
+
+    function showStep() {
+      var item = BODY_SCAN[index];
+      textEl.textContent = item.text;
+      countEl.textContent = '第 ' + (index + 1) + ' / ' + BODY_SCAN.length + ' 步';
+      speakCurrent();
+      if (timer) root.clearTimeout(timer);
+      timer = root.setTimeout(next, item.sec * 1000);
+    }
+
+    function updatePause() {
+      if (pauseBtn) pauseBtn.textContent = paused ? '继续' : '暂停';
+    }
+
+    function next() {
+      if (paused || done) return;
+      index += 1;
+      if (index >= BODY_SCAN.length) {
+        finish();
+        return;
+      }
+      showStep();
+    }
+
+    function finish() {
+      done = true;
+      if (timer) { root.clearTimeout(timer); timer = null; }
+      textEl.textContent = '想睡就睡吧，晚安。';
+      countEl.textContent = '做完了';
+      if (pauseBtn) pauseBtn.hidden = true;
+      if (skipBtn) skipBtn.hidden = true;
+      if (App.data.settings.speech) {
+        Sound.speak('想睡就睡吧，晚安。', { dialect: dialect(), rate: 0.78, volume: App.data.settings.volume });
+      }
+    }
+
+    showStep();
+    App.relax = {
+      el: el,
+      kind: 'scan',
+      stop: function () {
+        if (timer) root.clearTimeout(timer);
+        if (el.parentNode) el.parentNode.removeChild(el);
+      },
+      togglePause: function () {
+        if (done) return;
+        paused = !paused;
+        if (paused) {
+          if (timer) { root.clearTimeout(timer); timer = null; }
+          Sound.stopSpeak();
+        } else {
+          showStep();
+        }
+        updatePause();
+      },
+      skip: function () {
+        if (done) return;
+        if (timer) { root.clearTimeout(timer); timer = null; }
+        Sound.stopSpeak();
+        paused = false;
+        updatePause();
+        index += 1;
+        if (index >= BODY_SCAN.length) finish();
+        else showStep();
+      }
+    };
+  }
+
+  function stopRelax() {
+    if (App.relax) {
+      App.relax.stop();
+      App.relax = null;
+    }
+    Sound.stopSpeak();
   }
 
   /* ---------- 事件 ---------- */
@@ -1493,6 +1991,7 @@
         if (next) takeDose(next.medId, next.time, next.dk);
         break;
       }
+      case 'tomorrow-ok': toast('好，明天早上提醒您'); break;
       case 'take-dose': takeDose(target.dataset.med, target.dataset.time, target.dataset.dk); break;
       case 'snooze-dose': {
         var dose = null;
@@ -1603,13 +2102,6 @@
         render();
         break;
       }
-      case 'season': {
-        App.data.settings.season = value;
-        Store.save(App.data);
-        toast('换成' + Store.SEASONS[value].label + '了');
-        render();
-        break;
-      }
       case 'health-save': saveHealth(); break;
       case 'health-mic': {
         startASR(function (text) {
@@ -1640,34 +2132,60 @@
       }
       case 'save-pain': savePain(); break;
       case 'go-music-soft': closeSheet(); go('/elder/music'); break;
-      case 'breath-open': startBreathOverlay(); break;
-      case 'breath-close': stopBreath(); break;
+      case 'relax-breath': startRelax(target.dataset.kind || '478'); break;
+      case 'relax-scan': startRelax('scan'); break;
+      case 'relax-pause': if (App.relax && App.relax.togglePause) App.relax.togglePause(); break;
+      case 'relax-skip': if (App.relax && App.relax.skip) App.relax.skip(); break;
+      case 'relax-again': startRelax(App.relaxKind || '478'); break;
+      case 'relax-close': stopRelax(); break;
+      case 'sleep-scene': {
+        App.data.settings.sleepScene = target.dataset.kind;
+        Store.save(App.data);
+        render();
+        break;
+      }
+      case 'sleep-timer': startSleepTimer(Number(target.dataset.min) || 0); break;
       case 'sleep-start': {
         App.sleeping = true;
         App.data.lastSleep = Store.dateKey();
         Store.save(App.data);
-        if (App.data.settings.sound) { Sound.cue('bell', App.data.settings.volume); Sound.ambienceStart('rain', App.data.settings.volume); }
+        if (!App.ambienceKind) {
+          App.ambienceKind = 'rain';
+          Sound.ambienceStart('rain', App.data.settings.volume);
+        }
+        if (App.sleepTimerMinutes && !App.sleepTimer) startSleepTimer(App.sleepTimerMinutes);
+        if (App.data.settings.sound) Sound.cue('bell', App.data.settings.volume);
+        if (App.data.settings.speech) {
+          root.setTimeout(function () {
+            Sound.speak('晚安，慢慢睡。', { dialect: dialect(), rate: 0.8, volume: App.data.settings.volume });
+          }, 800);
+        }
         render();
         break;
       }
       case 'sleep-wake': {
         App.sleeping = false;
+        stopSleepTimer();
         Sound.ambienceStop();
+        App.ambienceKind = '';
+        toast('早，慢慢来');
         render();
         break;
       }
       case 'sleep-help': {
         openSheet(
-          sheetHead('要帮忙吗？', '灯已经调暗了') +
+          sheetHead('要帮忙吗？', '灯已经关小了') +
           '<div class="sleep-help-list">' +
             '<button class="btn ghost wide" data-action="sleep-help-close">喝口水</button>' +
             '<button class="btn ghost wide" data-action="sleep-help-close">去趟厕所</button>' +
-            '<button class="btn ghost wide" data-action="sleep-help-close">还是睡不着</button>' +
+            '<button class="btn ghost wide" data-action="sleep-sound-off">把声音关掉</button>' +
+            '<button class="btn ghost wide" data-action="sleep-help-close">还是睡不着，坐一会儿</button>' +
           '</div>'
         );
         break;
       }
       case 'sleep-help-close': closeSheet(); break;
+      case 'sleep-sound-off': closeSheet(); Sound.ambienceStop(); App.ambienceKind = ''; render(); break;
       case 'sleep-sound': {
         if (App.ambienceKind === target.dataset.kind) {
           Sound.ambienceStop();
@@ -1679,6 +2197,28 @@
           toast('放着' + (App.ambienceKind === 'rain' ? '雨声' : App.ambienceKind === 'wave' ? '海浪' : '竹风'));
         }
         render();
+        break;
+      }
+      case 'opera-genre': {
+        App.operaId = target.dataset.id;
+        App.operaLive = 0;
+        stopOpera();
+        Sound.stopSpeak();
+        render();
+        break;
+      }
+      case 'opera-toggle': toggleOpera(); break;
+      case 'opera-live': {
+        App.operaLive = Number(target.dataset.index) || 0;
+        stopOpera();
+        toggleOpera();
+        break;
+      }
+      case 'opera-read': {
+        var opera = currentOpera();
+        if (opera.lines && opera.lines.length) {
+          Sound.speak(opera.lines.join(''), { dialect: 'mandarin', rate: 0.78, volume: App.data.settings.volume });
+        }
         break;
       }
       case 'sleep-log': openSleepLog(); break;
@@ -1755,7 +2295,11 @@
       var scale = Number(event.target.value);
       App.data.settings.fontScale = scale;
       document.documentElement.style.setProperty('--fs', Math.round(22 * scale / 100) + 'px');
-      document.documentElement.dataset.font = scale > 115 ? 'large' : 'normal';
+      document.documentElement.style.setProperty('--ui-scale', scale / 100);
+      var label = document.getElementById('font-value');
+      if (label) label.textContent = fontLabel(scale);
+      var percent = document.getElementById('font-percent');
+      if (percent) percent.textContent = scale + '%';
       Store.save(App.data);
     }
   }
@@ -1794,7 +2338,7 @@
     var splash = document.getElementById('splash');
     if (!splash) return;
     var seen = false;
-    try { seen = !!root.sessionStorage.getItem('sishian-splash'); } catch (e) {}
+    try { seen = !!root.sessionStorage.getItem('wanqing-splash'); } catch (e) {}
     if (seen) {
       splash.parentNode.removeChild(splash);
       document.documentElement.classList.remove('splashing');
@@ -1803,7 +2347,7 @@
     var leave = function () {
       if (!splash || splash.dataset.leaving) return;
       splash.dataset.leaving = '1';
-      try { root.sessionStorage.setItem('sishian-splash', '1'); } catch (e) {}
+      try { root.sessionStorage.setItem('wanqing-splash', '1'); } catch (e) {}
       splash.classList.add('out');
       document.documentElement.classList.remove('splashing');
       root.setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 620);
