@@ -858,22 +858,48 @@
 
   var operaAudio = null;
   var operaBlobUrls = {};
-  var operaBlobPending = {};
+  var operaBlobStatus = {};
 
-  function prefetchOperaAudio() {
-    OPERA_CHANNELS.forEach(function (channel) {
-      [channel.file, channel.file2].forEach(function (file) {
-        if (!file || operaBlobUrls[file] || operaBlobPending[file]) return;
-        operaBlobPending[file] = true;
-        fetch(file)
-          .then(function (res) { return res.ok ? res.blob() : null; })
-          .then(function (blob) {
-            if (blob) operaBlobUrls[file] = URL.createObjectURL(blob);
-            delete operaBlobPending[file];
-          })
-          .catch(function () { delete operaBlobPending[file]; });
+  function prepareOperaFile(file) {
+    if (!file || operaBlobUrls[file] || operaBlobStatus[file] === 'loading') return;
+    operaBlobStatus[file] = 'loading';
+    updateOperaStatus();
+    fetch(file)
+      .then(function (res) { return res.ok ? res.blob() : null; })
+      .then(function (blob) {
+        if (blob) {
+          operaBlobUrls[file] = URL.createObjectURL(blob);
+          operaBlobStatus[file] = 'ready';
+        } else {
+          operaBlobStatus[file] = 'error';
+        }
+        updateOperaStatus();
+        if (operaBlobUrls[file] && App.operaPendingPlay && App.route.name === 'elder-opera') {
+          App.operaPendingPlay = false;
+          toggleOpera();
+        }
+      })
+      .catch(function () {
+        operaBlobStatus[file] = 'error';
+        updateOperaStatus();
       });
-    });
+  }
+
+  function updateOperaStatus() {
+    var el = document.getElementById('opera-status');
+    if (!el) return;
+    var file = operaFile();
+    var status = file ? operaBlobStatus[file] : '';
+    if (status === 'loading') {
+      el.textContent = '音源准备中，稍等一下';
+      el.hidden = false;
+    } else if (status === 'error') {
+      el.textContent = '网络有点慢，点了会边下边放';
+      el.hidden = false;
+    } else {
+      el.textContent = '';
+      el.hidden = true;
+    }
   }
 
   function ensureOperaAudio() {
@@ -927,6 +953,7 @@
       operaAudio.currentTime = 0;
     } catch (e) {}
     App.operaPlaying = false;
+    App.operaPendingPlay = false;
     updateOperaUI(false);
   }
 
@@ -942,6 +969,14 @@
       App.operaPlaying = false;
       updateOperaUI(false);
       return;
+    }
+    if (!operaBlobUrls[file]) {
+      prepareOperaFile(file);
+      if (operaBlobStatus[file] === 'loading') {
+        App.operaPendingPlay = true;
+        toast('音源马上就好');
+        return;
+      }
     }
     var target = operaBlobUrls[file] || new URL(file, root.location.href).href;
     if (audio.src !== target) {
@@ -970,6 +1005,9 @@
     var channel = currentOpera();
     var playing = !!App.operaPlaying;
     var file = operaFile();
+    if (file) prepareOperaFile(file);
+    var statusText = file && operaBlobStatus[file] === 'loading' ? '音源准备中，稍等一下'
+      : file && operaBlobStatus[file] === 'error' ? '网络有点慢，点了会边下边放' : '';
     var playIcon = playing
       ? '<span class="pause-bars"><i></i><i></i></span>'
       : '<span class="play-tri"></span>';
@@ -1003,7 +1041,8 @@
                     '<div class="opera-progress"><i id="opera-progress"></i></div>' +
                     '<span class="opera-time" id="opera-time">00:00</span>' +
                   '</div>' +
-                '</div>'
+                '</div>' +
+                '<p class="opera-status" id="opera-status"' + (statusText ? '' : ' hidden') + '>' + statusText + '</p>'
               : '<div class="opera-pending"><span>这一折的音源还在置办。</span>' +
                   '<button class="btn ghost small" data-action="opera-read">听戏文</button></div>') +
             (channel.credit ? '<p class="opera-credit">录音：' + esc(channel.credit) + '</p>' : '') +
@@ -2403,7 +2442,7 @@
   function init() {
     App.data = Store.load();
     ensureOperaAudio();
-    root.setTimeout(prefetchOperaAudio, 800);
+    root.setTimeout(function () { prepareOperaFile('assets/opera/opera-c.mp3'); }, 1200);
     if (!App.data.hints) App.data.hints = [];
     if (!App.data.mood) App.data.mood = {};
     render();

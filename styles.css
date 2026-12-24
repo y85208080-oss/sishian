@@ -1012,6 +1012,8 @@ input[type="range"]::-moz-range-thumb {
 .opera-progress { height: 7px; border-radius: 999px; background: var(--paper-3); overflow: hidden; }
 .opera-progress i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--gold); transition: width 240ms linear; }
 .opera-time { display: block; margin-top: 6px; font-size: calc(12px * var(--ui-scale)); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.opera-status { margin-top: 8px; font-size: calc(12px * var(--ui-scale)); color: var(--ink-3); }
+.opera-status[hidden] { display: none; }
 .opera-pending { display: flex; align-items: center; gap: 14px; margin-top: 20px; padding: 14px 16px; border: 1px dashed rgba(185, 138, 69, .45); border-radius: 16px; background: rgba(250, 252, 246, .6); font-size: calc(14px * var(--ui-scale)); color: var(--ink-2); }
 .opera-pending .btn { margin-left: auto; }
 .opera-credit { margin-top: 12px; font-size: calc(11px * var(--ui-scale)); color: var(--ink-3); }
