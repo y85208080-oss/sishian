@@ -2385,6 +2385,7 @@
 
   function init() {
     App.data = Store.load();
+    ensureOperaAudio();
     if (!App.data.hints) App.data.hints = [];
     if (!App.data.mood) App.data.mood = {};
     render();
