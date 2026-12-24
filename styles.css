@@ -1008,6 +1008,8 @@ input[type="range"]::-moz-range-thumb {
 .opera-play { width: 64px; height: 64px; flex: 0 0 auto; border-radius: 50%; background: var(--accent-deep); color: #FBFDF4; display: grid; place-items: center; box-shadow: 0 10px 24px rgba(46, 81, 64, .2); }
 .opera-play .play-tri { border-left-width: 17px; border-top-width: 11px; border-bottom-width: 11px; }
 .opera-play .pause-bars i { height: 22px; width: 5px; }
+.opera-spinner { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(250, 253, 244, .35); border-top-color: #FBFDF4; animation: opera-spin .9s linear infinite; }
+@keyframes opera-spin { to { transform: rotate(360deg); } }
 .opera-trackbar { flex: 1; min-width: 0; }
 .opera-progress { height: 7px; border-radius: 999px; background: var(--paper-3); overflow: hidden; }
 .opera-progress i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--gold); transition: width 240ms linear; }

@@ -900,6 +900,7 @@
       el.textContent = '';
       el.hidden = true;
     }
+    if (!App.operaPlaying) updateOperaUI(false);
   }
 
   function ensureOperaAudio() {
@@ -929,9 +930,10 @@
   }
 
   function operaPlayIcon(playing) {
-    return playing
-      ? '<span class="pause-bars"><i></i><i></i></span>'
-      : '<span class="play-tri"></span>';
+    if (playing) return '<span class="pause-bars"><i></i><i></i></span>';
+    var file = operaFile();
+    if (file && operaBlobStatus[file] === 'loading') return '<span class="opera-spinner"></span>';
+    return '<span class="play-tri"></span>';
   }
 
   function updateOperaUI(playing) {
@@ -1010,12 +1012,12 @@
       : file && operaBlobStatus[file] === 'error' ? '网络有点慢，点了会边下边放' : '';
     var playIcon = playing
       ? '<span class="pause-bars"><i></i><i></i></span>'
-      : '<span class="play-tri"></span>';
+      : (file && operaBlobStatus[file] === 'loading' ? '<span class="opera-spinner"></span>' : '<span class="play-tri"></span>');
     var searchUrl = 'https://search.bilibili.com/all?keyword=' + encodeURIComponent(channel.name + ' ' + channel.piece);
     return (
       '<div class="page opera-page">' +
         topbar({ back: '/elder/sishi' }) +
-        '<div class="page-head compact"><p class="eyebrow">菊 · 听戏</p><h1>锣鼓一响，戏就开了。</h1><p class="page-sub">四段戏，慢慢听。听不懂词，就看字幕。</p></div>' +
+        '<div class="page-head compact"><p class="eyebrow">菊 · 听戏</p><h1>锣鼓一响，戏就开了。</h1><p class="page-sub">四段戏，慢慢听。听不懂词，就看戏文。</p></div>' +
         '<div class="opera-genres">' +
           OPERA_CHANNELS.map(function (item) {
             return '<button class="opera-chip' + (item.id === channel.id ? ' on' : '') + '" data-action="opera-genre" data-id="' + item.id + '">' +
@@ -1060,7 +1062,7 @@
               }).join('') +
             '</div>'
           : '') +
-        '<p class="opera-note">京剧与戏台拾音来自开放授权录音，是现场片段，不是名家唱片。黄梅戏、越剧、昆曲先看戏文、听介绍，点上面的按钮去 B 站看全本。</p>' +
+        '<p class="opera-note">京剧与戏台拾音来自开放授权录音，每段约三十秒，是现场片段，不是名家唱片。黄梅戏、越剧、昆曲先看戏文、听介绍，点上面的按钮去 B 站看全本。</p>' +
       '</div>'
     );
   }
