@@ -861,7 +861,10 @@
   function ensureOperaAudio() {
     if (operaAudio) return operaAudio;
     operaAudio = new root.Audio();
-    operaAudio.preload = 'metadata';
+    operaAudio.preload = 'auto';
+    operaAudio.setAttribute('playsinline', '');
+    operaAudio.style.display = 'none';
+    document.body.appendChild(operaAudio);
     operaAudio.addEventListener('timeupdate', function () {
       var bar = document.getElementById('opera-progress');
       var time = document.getElementById('opera-time');
@@ -902,7 +905,7 @@
     var target = new URL(file, root.location.href).href;
     if (audio.src !== target) {
       audio.src = file;
-      audio.currentTime = 0;
+      audio.load();
     }
     App.operaPlaying = true;
     var promise = audio.play();
