@@ -875,9 +875,31 @@
     });
     operaAudio.addEventListener('ended', function () {
       App.operaPlaying = false;
-      render();
+      updateOperaUI(false);
+      var bar = document.getElementById('opera-progress');
+      var time = document.getElementById('opera-time');
+      if (bar) bar.style.width = '0%';
+      if (time) time.textContent = '00:00';
     });
     return operaAudio;
+  }
+
+  function operaPlayIcon(playing) {
+    return playing
+      ? '<span class="pause-bars"><i></i><i></i></span>'
+      : '<span class="play-tri"></span>';
+  }
+
+  function updateOperaUI(playing) {
+    var btn = document.querySelector('.opera-play');
+    if (btn) {
+      btn.classList.toggle('on', playing);
+      btn.innerHTML = operaPlayIcon(playing);
+    }
+    var disc = document.querySelector('.opera-disc');
+    if (disc) disc.classList.toggle('spin', playing);
+    var liveLabel = document.querySelector('.opera-track.on .opera-track-go');
+    if (liveLabel) liveLabel.textContent = playing ? '正在放' : '听这段';
   }
 
   function stopOpera() {
@@ -887,6 +909,7 @@
       operaAudio.currentTime = 0;
     } catch (e) {}
     App.operaPlaying = false;
+    updateOperaUI(false);
   }
 
   function toggleOpera() {
@@ -899,7 +922,7 @@
     if (App.operaPlaying && !audio.paused) {
       audio.pause();
       App.operaPlaying = false;
-      render();
+      updateOperaUI(false);
       return;
     }
     var target = new URL(file, root.location.href).href;
@@ -908,15 +931,15 @@
       audio.load();
     }
     App.operaPlaying = true;
+    updateOperaUI(true);
     var promise = audio.play();
     if (promise && promise.catch) {
       promise.catch(function () {
         App.operaPlaying = false;
         toast('这台设备暂时放不出声音');
-        render();
+        updateOperaUI(false);
       });
     }
-    render();
   }
 
   function formatSeconds(seconds) {
@@ -2214,6 +2237,7 @@
       case 'opera-live': {
         App.operaLive = Number(target.dataset.index) || 0;
         stopOpera();
+        render();
         toggleOpera();
         break;
       }
