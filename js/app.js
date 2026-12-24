@@ -988,10 +988,10 @@
     updateOperaUI(true);
     var promise = audio.play();
     if (promise && promise.catch) {
-      promise.catch(function () {
+      promise.catch(function (error) {
         App.operaPlaying = false;
-        toast('这台设备暂时放不出声音');
         updateOperaUI(false);
+        toast(error && error.name === 'NotAllowedError' ? '音源好了，点一下播放' : '这台设备暂时放不出声音');
       });
     }
   }
