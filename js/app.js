@@ -857,6 +857,24 @@
   }
 
   var operaAudio = null;
+  var operaBlobUrls = {};
+  var operaBlobPending = {};
+
+  function prefetchOperaAudio() {
+    OPERA_CHANNELS.forEach(function (channel) {
+      [channel.file, channel.file2].forEach(function (file) {
+        if (!file || operaBlobUrls[file] || operaBlobPending[file]) return;
+        operaBlobPending[file] = true;
+        fetch(file)
+          .then(function (res) { return res.ok ? res.blob() : null; })
+          .then(function (blob) {
+            if (blob) operaBlobUrls[file] = URL.createObjectURL(blob);
+            delete operaBlobPending[file];
+          })
+          .catch(function () { delete operaBlobPending[file]; });
+      });
+    });
+  }
 
   function ensureOperaAudio() {
     if (operaAudio) return operaAudio;
@@ -925,10 +943,9 @@
       updateOperaUI(false);
       return;
     }
-    var target = new URL(file, root.location.href).href;
+    var target = operaBlobUrls[file] || new URL(file, root.location.href).href;
     if (audio.src !== target) {
-      audio.src = file;
-      audio.load();
+      audio.src = target;
     }
     App.operaPlaying = true;
     updateOperaUI(true);
@@ -2386,6 +2403,7 @@
   function init() {
     App.data = Store.load();
     ensureOperaAudio();
+    root.setTimeout(prefetchOperaAudio, 800);
     if (!App.data.hints) App.data.hints = [];
     if (!App.data.mood) App.data.mood = {};
     render();
