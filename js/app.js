@@ -70,6 +70,91 @@
     alert: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 21 20H3Z"/><path d="M12 9v5M12 17.2h.01"/></svg>'
   };
 
+  var SCENE =
+    '<svg class="scene-svg" viewBox="0 0 390 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs>' +
+        '<linearGradient id="wqPaper" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#F4ECDB"/><stop offset="1" stop-color="#EDE2CC"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="wqDusk" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0" stop-color="#EACDA3"/><stop offset="1" stop-color="#D8A276"/>' +
+        '</linearGradient>' +
+        '<g id="wqPlumV">' +
+          '<circle cx="0" cy="-3.6" r="2.5" fill="#CE7B58"/><circle cx="3.4" cy="-1.1" r="2.5" fill="#CE7B58"/>' +
+          '<circle cx="2.1" cy="2.9" r="2.5" fill="#CE7B58"/><circle cx="-2.1" cy="2.9" r="2.5" fill="#CE7B58"/>' +
+          '<circle cx="-3.4" cy="-1.1" r="2.5" fill="#CE7B58"/><circle cx="0" cy="0" r="1.3" fill="#B98A4A"/>' +
+        '</g>' +
+        '<g id="wqPlumC">' +
+          '<circle cx="0" cy="-3.3" r="2.3" fill="#F6E9D0"/><circle cx="3.1" cy="-1" r="2.3" fill="#F6E9D0"/>' +
+          '<circle cx="1.9" cy="2.7" r="2.3" fill="#F6E9D0"/><circle cx="-1.9" cy="2.7" r="2.3" fill="#F6E9D0"/>' +
+          '<circle cx="-3.1" cy="-1" r="2.3" fill="#F6E9D0"/><circle cx="0" cy="0" r="1.2" fill="#8A6248"/>' +
+        '</g>' +
+        '<g id="wqCloud" stroke="#8A7A5F" fill="none" stroke-linecap="round">' +
+          '<path d="M0 10c1.5-7 7-10 12-8 2-5 9-6 13-2 5-1 9 2 10 6" stroke-width="1.4"/>' +
+          '<path d="M8 14.5c4-3 9-3 13 0" stroke-width="1.1" opacity=".65"/>' +
+        '</g>' +
+        '<g id="wqBird" stroke="#4A4036" fill="none" stroke-linecap="round" stroke-width="1.3">' +
+          '<path d="M0 0c2.6-2.6 5-2.6 7 0 2-2.6 4.4-2.6 7 0"/>' +
+        '</g>' +
+        '<pattern id="wqMeander" width="16" height="11" patternUnits="userSpaceOnUse">' +
+          '<path d="M2 9V2h12v5H7V4.5h4" fill="none" stroke="#8A6248" stroke-width="1.1"/>' +
+        '</pattern>' +
+      '</defs>' +
+      '<rect width="390" height="300" fill="url(#wqPaper)"/>' +
+      '<circle cx="72" cy="54" r="62" fill="#E5D5B8" opacity=".5"/>' +
+      '<circle cx="300" cy="168" r="88" fill="url(#wqDusk)" opacity=".95"/>' +
+      '<circle cx="300" cy="168" r="70" fill="none" stroke="#F2E2C4" stroke-width="1.2" opacity=".6"/>' +
+      '<use href="#wqBird" transform="translate(262 106) scale(.9)"/>' +
+      '<use href="#wqBird" transform="translate(292 88) scale(.62)"/>' +
+      '<path d="M94 240v-64a64 64 0 0 1 128 0v64z" fill="#2A4438"/>' +
+      '<path d="M108 240v-60a50 50 0 0 1 100 0v60z" fill="#F2E9D6"/>' +
+      '<path d="M112 224c15-19 29-28 46-28 17 0 31 9 43 20" stroke="#B4A383" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="M128 228c10-10 19-15 29-15" stroke="#CBBFA2" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<use href="#wqBird" transform="translate(148 152) scale(.72)"/>' +
+      '<rect x="16" y="240" width="358" height="9" rx="2.5" fill="#D8C6A8"/>' +
+      '<path d="M24 257h342" stroke="#5E675F" stroke-width=".9" opacity=".22"/>' +
+      '<rect x="218" y="272" width="150" height="11" fill="url(#wqMeander)" opacity=".42"/>' +
+      '<path d="M24 210c10-15 16-21 28-21s18 6 28 21l5 6H19z" fill="#24382F"/>' +
+      '<path d="M52 187v-7" stroke="#24382F" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<circle cx="52" cy="177" r="2.4" fill="#24382F"/>' +
+      '<path d="M34 216v24M70 216v24" stroke="#24382F" stroke-width="3.4" stroke-linecap="round"/>' +
+      '<path d="M31 227h42" stroke="#24382F" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M392 32c-30 6-48 20-64 38s-36 36-66 44c-22 6-40 3-58 11" stroke="#3A2E24" stroke-width="7" fill="none" stroke-linecap="round"/>' +
+      '<path d="M262 114c-20 8-40 8-58 11" stroke="#3A2E24" stroke-width="4.2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M328 70c8-12 20-20 34-25" stroke="#3A2E24" stroke-width="4" fill="none" stroke-linecap="round"/>' +
+      '<path d="M300 86c7-13 5-26-1-38" stroke="#3A2E24" stroke-width="3.4" fill="none" stroke-linecap="round"/>' +
+      '<path d="M262 114c-8-10-11-22-9-34" stroke="#3A2E24" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<use href="#wqPlumV" transform="translate(358 44)"/>' +
+      '<use href="#wqPlumC" transform="translate(334 54) scale(.92)"/>' +
+      '<use href="#wqPlumV" transform="translate(324 76) scale(.9)"/>' +
+      '<use href="#wqPlumC" transform="translate(300 88)"/>' +
+      '<use href="#wqPlumV" transform="translate(306 46) scale(.75)"/>' +
+      '<use href="#wqPlumC" transform="translate(362 46) scale(.8)"/>' +
+      '<use href="#wqPlumV" transform="translate(278 100) scale(.9)"/>' +
+      '<use href="#wqPlumC" transform="translate(262 114) scale(.85)"/>' +
+      '<use href="#wqPlumV" transform="translate(240 122) scale(.95)"/>' +
+      '<use href="#wqPlumC" transform="translate(218 130) scale(.8)"/>' +
+      '<use href="#wqPlumV" transform="translate(226 140) scale(.7)"/>' +
+      '<use href="#wqCloud" transform="translate(30 128) scale(.9)"/>' +
+      '<use href="#wqCloud" transform="translate(212 66) scale(.75)"/>' +
+    '</svg>';
+
+  /* 诗笺上的云肩小纹：八瓣放射，向非遗云肩致意。 */
+  var POEM_ORN =
+    '<svg viewBox="0 0 60 60" fill="none" aria-hidden="true">' +
+      '<g stroke="#8A6248" stroke-width="1">' +
+        '<path d="M30 30C26.5 23 26.5 15 30 8c3.5 7 3.5 15 0 22z" fill="rgba(166,72,47,.16)"/>' +
+        '<path d="M30 30C26.5 23 26.5 15 30 8c3.5 7 3.5 15 0 22z" fill="rgba(166,72,47,.05)" transform="rotate(45 30 30)"/>' +
+        '<path d="M30 30C26.5 23 26.5 15 30 8c3.5 7 3.5 15 0 22z" fill="rgba(166,72,47,.16)" transform="rotate(90 30 30)"/>' +
+        '<path d="M30 30C26.5 23 26.5 15 30 8c3.5 7 3.5 15 0 22z" fill="rgba(166,72,47,.05)" transform="rotate(135 30 30)"/>' +
+        '<path d="M30 30C26.5 23 26.5 15 30 8c3.5 7 3.5 15 0 22z" fill="rgba(166,72,47,.16)" transform="rotate(180 30 30)"/>' +
+        '<path d="M30 30C26.5 23 26.5 15 30 8c3.5 7 3.5 15 0 22z" fill="rgba(166,72,47,.05)" transform="rotate(225 30 30)"/>' +
+        '<path d="M30 30C26.5 23 26.5 15 30 8c3.5 7 3.5 15 0 22z" fill="rgba(166,72,47,.16)" transform="rotate(270 30 30)"/>' +
+        '<path d="M30 30C26.5 23 26.5 15 30 8c3.5 7 3.5 15 0 22z" fill="rgba(166,72,47,.05)" transform="rotate(315 30 30)"/>' +
+      '</g>' +
+      '<circle cx="30" cy="30" r="2.4" fill="#8A6248"/>' +
+    '</svg>';
+
   function icon(name) { return ICONS[name] || ''; }
 
   function esc(value) {
@@ -151,6 +236,7 @@
     }
     var map = {
       '/elder/today': 'elder-today',
+      '/elder/meds': 'elder-meds',
       '/elder/sishi': 'elder-sishi',
       '/elder/music': 'elder-music',
       '/elder/chat': 'elder-chat',
@@ -175,6 +261,7 @@
   var PAGE_TITLES = {
     welcome: '晚晴 · 日子慢慢过',
     'elder-today': '晚晴 · 今天',
+    'elder-meds': '晚晴 · 今天的药',
     'elder-sishi': '晚晴 · 四时',
     'elder-music': '晚晴 · 梅 · 听曲',
     'elder-chat': '晚晴 · 兰 · 小婉',
@@ -202,6 +289,7 @@
     switch (App.route.name) {
       case 'welcome': html = viewWelcome(); break;
       case 'elder-today': html = viewToday(); break;
+      case 'elder-meds': html = viewMeds(); break;
       case 'elder-sishi': html = viewSishi(); break;
       case 'elder-music': html = viewMusic(); break;
       case 'elder-chat': html = viewChat(); break;
@@ -277,101 +365,186 @@
   /* ---------- 欢迎 ---------- */
   function viewWelcome() {
     return (
-      '<div class="welcome">' +
-        '<div class="welcome-brand">' +
-          '<div class="welcome-mark">' + seal('seal-xl') + '</div>' +
-          '<p class="welcome-slogan">日子慢慢过，晚晴陪着你。</p>' +
-          '<p class="welcome-tag">梅 · 兰 · 竹 · 菊</p>' +
-        '</div>' +
-        '<div class="welcome-panel">' +
-          '<p class="eyebrow">晚晴 · 给长辈的四时陪伴</p>' +
-          '<h1 class="welcome-title">把日子，<br/>过成四时。</h1>' +
+      '<div class="welcome-landing">' +
+        '<img class="welcome-photo" src="assets/music.jpg" alt="" />' +
+        '<div class="welcome-veil"></div>' +
+        '<header class="welcome-nav">' +
+          '<span class="welcome-tile">' + seal('seal-md') + '</span>' +
+          '<span class="welcome-nav-text">晚晴 · 给长辈的四时陪伴</span>' +
+        '</header>' +
+        '<section class="welcome-copy">' +
+          '<p class="eyebrow">日子慢慢过</p>' +
+          '<h1>把日子<br/>过成四时。</h1>' +
           '<p class="welcome-lead">药有人提醒，话有人听，遇事能喊人。<br/>听曲、说话、安睡、听戏，都在一处。</p>' +
-          '<div class="role-cards">' +
-            '<button class="role-card" data-action="choose-role" data-role="elder">' +
-              '<span class="role-seal">长</span>' +
-              '<span class="role-body"><b>我是长辈</b><i>大字、大按钮，自己就能用</i></span>' +
-              '<span class="role-chev">' + icon('chev') + '</span>' +
-            '</button>' +
-            '<button class="role-card" data-action="choose-role" data-role="child">' +
-              '<span class="role-seal child">家</span>' +
-              '<span class="role-body"><b>我是家人</b><i>看今天、改药单、留句话</i></span>' +
-              '<span class="role-chev">' + icon('chev') + '</span>' +
-            '</button>' +
-          '</div>' +
+        '</section>' +
+        '<section class="welcome-sheet">' +
+          '<div class="welcome-sheet-head"><span>选择身份</span><i>01 — 02</i></div>' +
+          '<button class="welcome-role" data-action="choose-role" data-role="elder">' +
+            '<span class="wr-no">01</span>' +
+            '<span class="wr-body"><b>我是长辈</b><i>大字、大按钮，自己就能用</i></span>' +
+            '<span class="wr-chev">' + icon('chev') + '</span>' +
+          '</button>' +
+          '<button class="welcome-role" data-action="choose-role" data-role="child">' +
+            '<span class="wr-no">02</span>' +
+            '<span class="wr-body"><b>我是家人</b><i>看今天、改药单、留句话</i></span>' +
+            '<span class="wr-chev">' + icon('chev') + '</span>' +
+          '</button>' +
           '<p class="fineprint">演示版 · 记录只存在这台设备上</p>' +
-        '</div>' +
+        '</section>' +
       '</div>'
     );
   }
 
   /* ---------- 老人端：今天 ---------- */
-  function viewToday() {
-    var next = Store.nextDose(App.data);
-    var plan = Store.dayPlan(App.data, Store.dateKey());
-    var sidePlan = plan.filter(function (item) {
-      return !(next && item.type === 'med' && item.dose && item.dose.medId === next.medId && item.dose.time === next.time && item.dose.dk === next.dk);
-    });
-    var note = Store.unreadNote(App.data);
-    var mood = App.data.mood[Store.dateKey()];
+  function todayBreathMinutes() {
+    return App.data.breathDay === Store.dateKey() ? (App.data.breathMinutes || 0) : 0;
+  }
 
+  function addBreathMinutes(minutes) {
+    var dk = Store.dateKey();
+    if (App.data.breathDay !== dk) {
+      App.data.breathDay = dk;
+      App.data.breathMinutes = 0;
+    }
+    App.data.breathMinutes = (App.data.breathMinutes || 0) + minutes;
+    Store.save(App.data);
+  }
+
+  function noteCard(note) {
+    var d = note.ts ? new Date(note.ts) : new Date();
+    var hh = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    var from = note.from || App.data.profile.childName || '家人';
     return (
-      '<div class="page today-page">' +
-        topbar({}) +
-        (note ? noteCard(note) : '') +
-        '<div class="today-grid">' +
-          '<section class="today-main">' +
-            '<div class="hero">' +
-              '<button class="sos-hero" data-action="sos"><span>求救</span><small>一键喊人</small></button>' +
-              '<div class="hero-date" data-live="date">' + Store.cnDate() + '</div>' +
-              '<h1 class="hero-hello">' + Store.greeting() + '，<br/>' + esc(App.data.profile.name) + '。</h1>' +
-              '<div class="hero-time" data-live="time">' + Store.nowTime() + '</div>' +
-              '<div class="hero-season">晚晴 · 今天慢慢来</div>' +
-            '</div>' +
-            medCard(next) +
-            '<div class="mood-card">' +
-              '<div class="card-head"><h3>今天心情怎么样？</h3><span>点一下就好</span></div>' +
-              '<div class="mood-row">' +
-                ['好', '一般', '不太好'].map(function (v) {
-                  return '<button class="mood-btn' + (mood === v ? ' on' : '') + '" data-action="mood" data-value="' + v + '">' +
-                    '<span class="mood-ico">' + (v === '好' ? icon('leaf') : v === '一般' ? icon('clock') : icon('alert')) + '</span>' +
-                    '<b>' + v + '</b></button>';
-                }).join('') +
-              '</div>' +
-            '</div>' +
-            '<div class="quick-row">' +
-              '<button class="quick-pill" data-action="pain-open"><span>' + icon('heart') + '</span>我疼</button>' +
-              '<button class="quick-pill" data-action="go" data-href="/elder/health"><span>' + icon('heart') + '</span>记一笔</button>' +
-              '<button class="quick-pill" data-action="go" data-href="/elder/memories"><span>' + icon('photo') + '</span>留个念想</button>' +
-            '</div>' +
-          '</section>' +
-          '<aside class="today-side">' +
-            '<div class="side-head"><h2>今天的照护</h2><span class="side-count">' + sidePlan.filter(function (i) { return i.status !== 'done'; }).length + ' 件待办</span></div>' +
-            '<ol class="mini-timeline">' + sidePlan.map(miniItem).join('') + '</ol>' +
-            '<div class="side-note">到点会轻声提醒，不催您。</div>' +
-          '</aside>' +
+      '<div class="note-card">' +
+        '<div class="note-head">' +
+          '<span class="note-avatar">' + esc(from.slice(0, 1)) + '</span>' +
+          '<span class="note-from">' + esc(from) + ' 留的话</span>' +
+          '<span class="note-time">' + esc(note.dk || '') + ' ' + hh + '</span>' +
         '</div>' +
+        '<p class="note-text">' + esc(note.text) + '</p>' +
+        '<button class="btn tiny" data-action="note-ack">听到了</button>' +
       '</div>'
     );
   }
 
-  function noteCard(note) {
+  function quoteCardHtml() {
+    var Poems = root.Poems;
+    if (!Poems || !Poems.card) return '';
+    var card = Poems.card();
+    var poem = card.poem;
+    var saved = (App.data.quotes || []).some(function (q) { return q.dayKey === card.dayKey; });
     return (
-      '<section class="note-card">' +
-        '<div class="note-head"><span class="note-avatar">' + esc((App.data.profile.childName || '家').slice(0, 1)) + '</span>' +
-          '<span class="note-from">' + esc(note.from) + ' 留的话</span><span class="note-time">刚刚</span></div>' +
-        '<p class="note-text">' + esc(note.text) + '</p>' +
-        '<button class="btn ghost small" data-action="note-ack" data-id="' + note.id + '">听到了</button>' +
+      '<section class="quote-card">' +
+        '<div class="poem-head"><span class="eyebrow">今日一句</span><span class="poem-orn">' + POEM_ORN + '</span></div>' +
+        '<p class="poem-lines">' + poem.lines.map(function (line) { return esc(line); }).join('<br/>') + '</p>' +
+        '<div class="poem-meta">' + esc(poem.author) + '《' + esc(poem.title) + '》</div>' +
+        (poem.note ? '<p class="poem-note">' + esc(poem.note) + '</p>' : '') +
+        '<div class="quote-actions">' +
+          '<button class="quote-save' + (saved ? ' saved' : '') + '" data-action="quote-save">' + (saved ? '已存好，想再看就在这儿' : '存起来') + '</button>' +
+        '</div>' +
       '</section>'
+    );
+  }
+
+  function viewToday() {
+    var next = Store.nextDose(App.data);
+    var plan = Store.dayPlan(App.data, Store.dateKey());
+    var meds = plan.filter(function (item) { return item.type === 'med'; });
+    var taken = meds.filter(function (item) { return item.status === 'done'; }).length;
+    var note = Store.unreadNote(App.data);
+    var mood = App.data.mood[Store.dateKey()];
+    var sidePlan = plan.filter(function (item) {
+      return !(next && item.type === 'med' && item.dose && item.dose.medId === next.medId && item.dose.time === next.time && item.dose.dk === next.dk);
+    });
+    var pending = sidePlan.filter(function (item) { return item.status !== 'done'; }).length;
+    var term = root.Poems && root.Poems.card ? root.Poems.card().term : '';
+
+    return (
+      '<div class="page today-page">' +
+        topbar({ right: '<button class="sos-top" data-action="sos"><span>' + icon('phone') + '求助</span><i>一键喊人</i></button>' }) +
+        '<section class="home-poster">' +
+          '<div class="home-poster-art">' + SCENE + '</div>' +
+          '<div class="home-poster-copy">' +
+            '<div class="eyebrow"><span data-live="date">' + Store.cnDate() + '</span> · ' + esc(term) + ' · <span data-live="time">' + Store.nowTime() + '</span></div>' +
+            '<h1>' + Store.greeting() + '，<br/>' + esc(App.data.profile.name) + '。</h1>' +
+          '</div>' +
+        '</section>' +
+        (note ? noteCard(note) : '') +
+        medCard(next) +
+        '<section class="care-card">' +
+          '<div class="side-head"><h2>今天的照护</h2><span class="side-count">' + pending + ' 件待办</span></div>' +
+          '<ol class="mini-timeline">' + sidePlan.map(miniItem).join('') + '</ol>' +
+          '<div class="side-note">到点会轻声提醒，不催您。</div>' +
+        '</section>' +
+        '<button class="jr-entry" data-action="go" data-href="/elder/memories">' +
+          '<span class="jr-entry-seal">拍</span>' +
+          '<span class="jr-entry-body"><span class="eyebrow">回忆 · 照片与话</span><b>留个念想</b><i>拍张照、写句话，给以后看</i></span>' +
+          '<span class="chev">' + icon('chev') + '</span>' +
+        '</button>' +
+        '<div class="today-strip">' +
+          '<div class="ts-cell"><b>' + taken + '<i>/' + meds.length + '</i></b><span>今天用药</span></div>' +
+          '<div class="ts-cell"><b>' + todayBreathMinutes() + '<i>分</i></b><span>放松</span></div>' +
+          '<div class="ts-cell"><b>' + (App.data.memories || []).length + '<i>条</i></b><span>回忆</span></div>' +
+        '</div>' +
+        '<div class="mood-card">' +
+          '<div class="card-head"><h3>今天心情怎么样？</h3><span>点一下就好</span></div>' +
+          '<div class="mood-row">' +
+            ['好', '一般', '不太好'].map(function (v) {
+              return '<button class="mood-btn' + (mood === v ? ' on' : '') + '" data-action="mood" data-value="' + v + '">' +
+                '<span class="mood-ico">' + (v === '好' ? icon('leaf') : v === '一般' ? icon('clock') : icon('alert')) + '</span>' +
+                '<b>' + v + '</b></button>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+        '<div class="quick-row">' +
+          '<button class="quick-pill" data-action="pain-open"><span>' + icon('heart') + '</span>我疼</button>' +
+          '<button class="quick-pill" data-action="go" data-href="/elder/chat"><span>' + icon('chat') + '</span>找小婉说说话</button>' +
+        '</div>' +
+        quoteCardHtml() +
+      '</div>'
+    );
+  }
+
+  /* ---------- 老人端：用药 ---------- */
+  function viewMeds() {
+    var plan = Store.dayPlan(App.data, Store.dateKey()).filter(function (item) { return item.type === 'med'; });
+    var taken = plan.filter(function (item) { return item.status === 'done'; }).length;
+    var pct = plan.length ? Math.round(taken / plan.length * 100) : 0;
+    return (
+      '<div class="page meds-page">' +
+        topbar({ back: '/elder/today' }) +
+        '<div class="page-head compact"><p class="eyebrow">用药 · 今天</p><h1>今天的药</h1><p class="page-sub">到点会响，吃完点一下就行。</p></div>' +
+        '<div class="med-progress-card">' +
+          '<div class="mp-top"><span>今天已确认 ' + taken + ' / ' + plan.length + ' 项</span><b>' + pct + '%</b></div>' +
+          '<div class="mp-bar"><i style="width:' + pct + '%"></i></div>' +
+          '<p>按医嘱吃，不着急。吃完点一下，家人那边就能看到。</p>' +
+        '</div>' +
+        (plan.length
+          ? plan.map(function (item) {
+              var dose = item.dose;
+              return '<article class="med-full-card' + (dose.taken ? ' taken' : '') + '">' +
+                '<div class="mf-top"><span class="mf-time">' + dose.time + '</span><span class="mf-state ' + (dose.taken ? ' ok' : ' wait') + '">' + (dose.taken ? '已吃好' : '待服药') + '</span></div>' +
+                '<h2>' + esc(dose.name) + '</h2>' +
+                '<p>' + esc(dose.dose) + ' · ' + esc(dose.instruction) + '</p>' +
+                (dose.taken
+                  ? '<div class="mf-done">' + icon('check') + '已经记下了</div>'
+                  : '<button class="btn primary wide" data-action="take-dose" data-med="' + dose.medId + '" data-time="' + dose.time + '" data-dk="' + dose.dk + '">我吃了，记一下</button>') +
+              '</article>';
+            }).join('')
+          : '<div class="empty-card"><div class="empty-seal">' + icon('pill') + '</div><h2>今天还没有用药</h2><p>让家人帮您加一个，或者告诉小婉。</p></div>') +
+        '<button class="btn ghost wide" data-action="go" data-href="/elder/chat">说不清？让小婉帮我记</button>' +
+        '<button class="btn ghost wide" data-action="go" data-href="/elder/health">看看这周的记录</button>' +
+        '<p class="fineprint">用药请严格遵照医嘱。这里只做提醒，不替代医生。</p>' +
+      '</div>'
     );
   }
 
   function gapLabel(minutes) {
     if (minutes <= 0) return '就是现在';
     if (minutes < 60) return '还有 ' + minutes + ' 分钟';
-    var hours = Math.floor(minutes / 60);
-    var rest = minutes % 60;
-    return '还有 ' + hours + ' 小时' + (rest ? ' ' + rest + ' 分钟' : '');
+    var h = Math.floor(minutes / 60);
+    var m = minutes % 60;
+    return '还有 ' + h + ' 小时' + (m ? ' ' + m + ' 分钟' : '');
   }
 
   function medCard(next) {
@@ -388,7 +561,7 @@
     var isToday = next.dayLabel === '今天';
     return (
       '<section class="med-card' + (next.overdue ? ' due' : '') + '">' +
-        '<div class="med-kicker">下一顿药 · ' + next.dayLabel + ' ' + next.time + '</div>' +
+        '<div class="med-kicker-row"><div class="med-kicker">下一顿药 · ' + next.dayLabel + '</div><button class="text-link" data-action="go" data-href="/elder/meds">全部用药</button></div>' +
         '<div class="med-main">' +
           '<div class="pill-art"><span></span></div>' +
           '<div class="med-copy"><h2>' + esc(next.name) + '</h2><p>' + esc(next.dose) + ' · ' + esc(next.instruction || '按医嘱吃') + '</p></div>' +
@@ -427,10 +600,10 @@
   /* ---------- 老人端：四时 ---------- */
   function viewSishi() {
     var cards = [
-      { key: 'mei', char: '梅', season: '冬 · 梅', title: '听曲', sub: '古琴、琵琶、古筝<br/>三段现场合成', href: '/elder/music' },
-      { key: 'lan', char: '兰', season: '春 · 兰', title: '小婉', sub: '说说话，她一直在<br/>普通话、粤语、四川话', href: '/elder/chat' },
-      { key: 'zhu', char: '竹', season: '夏 · 竹', title: '安睡', sub: '雨声、呼吸、身体扫描<br/>陪着您慢慢睡', href: '/elder/sleep' },
-      { key: 'ju', char: '菊', season: '秋 · 菊', title: '听戏', sub: '京剧、黄梅戏<br/>越剧、昆曲', href: '/elder/opera' }
+      { key: 'mei', char: '梅', en: 'PLUM', season: '冬 · 梅', title: '听曲', sub: '古琴、琵琶、古筝<br/>三段现场合成', poem: '松风吹解带，山月照弹琴。', href: '/elder/music' },
+      { key: 'lan', char: '兰', en: 'ORCHID', season: '春 · 兰', title: '小婉', sub: '说说话，她一直在<br/>普通话、粤语、四川话', poem: '有人说话，日子就暖。', href: '/elder/chat' },
+      { key: 'zhu', char: '竹', en: 'BAMBOO', season: '夏 · 竹', title: '安睡', sub: '雨声、呼吸、身体扫描<br/>陪着您慢慢睡', poem: '雨落竹窗，慢慢睡。', href: '/elder/sleep' },
+      { key: 'ju', char: '菊', en: 'CHRYSANTHEMUM', season: '秋 · 菊', title: '听戏', sub: '京剧、黄梅戏<br/>越剧、昆曲', poem: '锣鼓一响，戏就开了。', href: '/elder/opera' }
     ];
     return (
       '<div class="page sishi-page">' +
@@ -444,8 +617,9 @@
           cards.map(function (c) {
             return '<button class="sishi-card ' + c.key + '" data-action="go" data-href="' + c.href + '">' +
               '<span class="sishi-ghost">' + c.char + '</span>' +
-              '<span class="sishi-top"><span class="sishi-seal">' + c.char + '</span><span class="sishi-season">' + c.season + '</span></span>' +
+              '<span class="sishi-top"><span class="sishi-seal">' + c.char + '</span><span class="sishi-season">' + c.season + '</span><span class="sishi-en">' + c.en + '</span></span>' +
               '<span class="sishi-copy"><b>' + c.title + '</b><i>' + c.sub + '</i></span>' +
+              '<span class="sishi-poem">' + c.poem + '</span>' +
               '<span class="sishi-foot"><span>进去看看</span><span class="sishi-arrow">' + icon('chev') + '</span></span>' +
             '</button>';
           }).join('') +
@@ -462,6 +636,7 @@
     var track = Sound.TRACKS[current];
     var hour = new Date().getHours();
     var slot = hour < 5 ? '夜深' : hour < 11 ? '晨起' : hour < 18 ? '午后' : '睡前';
+    var sealChar = track.instrument === '古琴' ? '琴' : track.instrument === '琵琶' ? '琶' : '筝';
     return (
       '<div class="page music-page">' +
         topbar({ back: '/elder/sishi' }) +
@@ -482,6 +657,12 @@
           '</div>' +
           '<div class="scroll-roller bottom"></div>' +
         '</div>' +
+        '<button class="music-now" data-action="music-toggle">' +
+          '<span class="mn-play">' + (playing ? '<span class="pause-bars"><i></i><i></i></span>' : '<span class="play-tri"></span>') + '</span>' +
+          '<span class="mn-copy"><span class="eyebrow">NOW PLAYING</span><b>第 ' + (current + 1) + ' 首 · 共 ' + Sound.TRACKS.length + ' 首</b><i>' + esc(track.instrument) + ' · 现场合成</i></span>' +
+          '<span class="mn-orn">' + POEM_ORN + '</span>' +
+          '<span class="mn-seal">' + sealChar + '</span>' +
+        '</button>' +
         '<div class="music-controls">' +
           '<button class="round-btn" data-action="music-prev" aria-label="上一首">' + icon('back') + '</button>' +
           '<button class="btn primary music-play" data-action="music-toggle">' + (playing ? '暂停' : '播放') + '</button>' +
@@ -492,6 +673,7 @@
             return '<button class="chip' + (App.musicTimerMinutes === m ? ' on' : '') + '" data-action="music-timer" data-min="' + m + '">' + m + ' 分钟</button>';
           }).join('') +
         '</div>' +
+        '<div class="music-section-head"><span></span><b>今日曲目</b><i>03</i><span></span></div>' +
         '<div class="track-list">' +
           Sound.TRACKS.map(function (t, i) {
             return '<button class="track-row' + (i === current ? ' on' : '') + '" data-action="music-track" data-index="' + i + '">' +
@@ -501,6 +683,7 @@
             '</button>';
           }).join('') +
         '</div>' +
+        '<p class="music-foot">每一次合成都不太一样。戴上耳机，声音更轻。</p>' +
       '</div>'
     );
   }
@@ -545,38 +728,39 @@
   function viewChat() {
     var messages = App.data.chat || [];
     var speechOn = App.data.settings.speech;
+    var hasChat = messages.length > 0;
     return (
       '<div class="page chat-page">' +
         topbar({ back: '/elder/sishi', right: '<button class="chip' + (speechOn ? ' on' : '') + '" data-action="toggle-speech">朗读 ' + (speechOn ? '开' : '关') + '</button>' }) +
-        '<div class="chat-layout">' +
-          '<aside class="chat-persona">' +
-            '<div class="persona-avatar cat">' + catAvatar('lg') + '</div>' +
-            '<h1>小婉</h1>' +
-            '<p>在呢，慢慢说</p>' +
-            '<div class="dialect-row">' +
+        '<div class="chat-shell">' +
+          '<header class="chat-head">' +
+            '<span class="chat-head-avatar">' + catAvatar('sm') + '</span>' +
+            '<div class="chat-head-copy"><b>小婉</b><i>在呢，慢慢说</i></div>' +
+            '<div class="dialect-row chat-dialects">' +
               [['mandarin', '普通话'], ['cantonese', '粤语'], ['sichuan', '四川话']].map(function (d) {
                 return '<button class="chip' + (dialect() === d[0] ? ' on' : '') + '" data-action="dialect" data-value="' + d[0] + '">' + d[1] + '</button>';
               }).join('') +
             '</div>' +
-            '<p class="persona-note">不催您，不说教。<br/>听不清就再问一遍。</p>' +
-          '</aside>' +
-          '<section class="chat-main">' +
-            '<div class="chat-stream" id="chat-stream">' +
-              (messages.length ? messages.map(chatBubble).join('') :
-                '<div class="chat-hello"><p>' + esc(Chat.greeting(dialect())) + '</p></div>') +
-              (App.chatPending ? '<div class="bubble-row bot"><span class="bubble-avatar">' + catAvatar('xs') + '</span><div class="bubble typing"><i></i><i></i><i></i></div></div>' : '') +
-            '</div>' +
-            '<div class="chat-topics">' +
-              Chat.topics(dialect()).map(function (t) {
-                return '<button class="chip" data-action="chat-topic" data-text="' + esc(t) + '">' + esc(t) + '</button>';
-              }).join('') +
-            '</div>' +
-            '<div class="chat-bar">' +
-              '<button class="mic-big" data-action="chat-mic">' + icon('mic') + '<span>点一下说话</span></button>' +
-              '<input id="chat-input" class="chat-input" placeholder="也可以在这儿打字…" autocomplete="off" />' +
-              '<button class="send-btn" data-action="send-chat" aria-label="发送">' + icon('send') + '</button>' +
-            '</div>' +
-          '</section>' +
+          '</header>' +
+          '<div class="chat-stream' + (hasChat ? ' has-chat' : '') + '" id="chat-stream">' +
+            (hasChat ? messages.map(chatBubble).join('') :
+              '<div class="chat-empty">' +
+                '<div class="chat-empty-cat">' + catAvatar('xl') + '</div>' +
+                '<h1>今天想聊点什么？</h1>' +
+                '<p>点一句想说的，或者按麦克风慢慢说。</p>' +
+              '</div>') +
+            (App.chatPending ? '<div class="bubble-row bot"><span class="bubble-avatar">' + catAvatar('xs') + '</span><div class="bubble typing"><i></i><i></i><i></i></div></div>' : '') +
+          '</div>' +
+          '<div class="chat-topics">' +
+            Chat.topics(dialect()).map(function (t) {
+              return '<button class="chip" data-action="chat-topic" data-text="' + esc(t) + '">' + esc(t) + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="chat-bar">' +
+            '<button class="mic-big" data-action="chat-mic">' + icon('mic') + '<span>点一下说话</span></button>' +
+            '<input id="chat-input" class="chat-input" placeholder="说点什么，我在听…" autocomplete="off" />' +
+            '<button class="send-btn" data-action="send-chat" aria-label="发送">' + icon('send') + '</button>' +
+          '</div>' +
         '</div>' +
       '</div>'
     );
@@ -628,6 +812,7 @@
           '<div class="switch-row"><span>朗读</span><button class="switch' + (s.speech ? ' on' : '') + '" data-action="toggle-speech" aria-label="朗读"></button></div>' +
         '</section>' +
         '<section class="setting-card">' +
+          '<button class="link-row" data-action="go" data-href="/elder/meds"><span>' + icon('pill') + '今日用药</span>' + icon('chev') + '</button>' +
           '<button class="link-row" data-action="go" data-href="/elder/health"><span>' + icon('heart') + '身体记录</span>' + icon('chev') + '</button>' +
           '<button class="link-row" data-action="go" data-href="/elder/memories"><span>' + icon('photo') + '我的回忆</span>' + icon('chev') + '</button>' +
           '<button class="link-row" data-action="go" data-href="/elder/story"><span>' + icon('story') + '老故事</span>' + icon('chev') + '</button>' +
@@ -937,14 +1122,14 @@
   }
 
   function updateOperaUI(playing) {
-    var btn = document.querySelector('.opera-play');
+    var btn = document.querySelector('.opera-play-center') || document.querySelector('.opera-play');
     if (btn) {
       btn.classList.toggle('on', playing);
       btn.innerHTML = operaPlayIcon(playing);
     }
-    var disc = document.querySelector('.opera-disc');
+    var disc = document.querySelector('.opera-disc-big') || document.querySelector('.opera-disc');
     if (disc) disc.classList.toggle('spin', playing);
-    var liveLabel = document.querySelector('.opera-track.on .opera-track-go');
+    var liveLabel = document.querySelector('.opera-track-dark.on .ot-go') || document.querySelector('.opera-track.on .opera-track-go');
     if (liveLabel) liveLabel.textContent = playing ? '正在放' : '听这段';
   }
 
@@ -1016,53 +1201,57 @@
     var searchUrl = 'https://search.bilibili.com/all?keyword=' + encodeURIComponent(channel.name + ' ' + channel.piece);
     return (
       '<div class="page opera-page">' +
-        topbar({ back: '/elder/sishi' }) +
-        '<div class="page-head compact"><p class="eyebrow">菊 · 听戏</p><h1>锣鼓一响，戏就开了。</h1><p class="page-sub">四段戏，慢慢听。听不懂词，就看戏文。</p></div>' +
-        '<div class="opera-genres">' +
-          OPERA_CHANNELS.map(function (item) {
-            return '<button class="opera-chip' + (item.id === channel.id ? ' on' : '') + '" data-action="opera-genre" data-id="' + item.id + '">' +
-              '<i>' + item.char + '</i><span>' + item.name + '</span></button>';
-          }).join('') +
-        '</div>' +
-        '<div class="opera-stage">' +
-          '<div class="opera-disc' + (playing ? ' spin' : '') + '">' +
-            '<img src="assets/music.jpg" alt="" />' +
-            '<span class="opera-label">' + channel.char + '</span>' +
+        '<div class="opera-theater">' +
+          '<header class="opera-top">' +
+            '<button class="back-btn light" data-action="go" data-href="/elder/sishi">' + icon('back') + '<span>返回</span></button>' +
+            '<span class="opera-top-title">晚晴 · 戏园</span>' +
+            '<span class="opera-top-seal">戏</span>' +
+          '</header>' +
+          '<div class="opera-genres">' +
+            OPERA_CHANNELS.map(function (item) {
+              return '<button class="opera-chip' + (item.id === channel.id ? ' on' : '') + '" data-action="opera-genre" data-id="' + item.id + '">' +
+                '<i>' + item.char + '</i><span>' + item.name + '</span></button>';
+            }).join('') +
           '</div>' +
-          '<div class="opera-copy">' +
-            '<p class="eyebrow">' + esc(channel.name) + ' · ' + esc(channel.en) + '</p>' +
-            '<h2>' + esc(channel.piece) + '</h2>' +
+          '<div class="opera-center">' +
+            '<div class="opera-disc-big' + (playing ? ' spin' : '') + '">' +
+              '<img src="assets/music.jpg" alt="" />' +
+              '<span class="opera-disc-ring"></span>' +
+              '<button class="opera-play-center' + (playing ? ' on' : '') + '" data-action="opera-toggle" aria-label="播放戏曲">' + playIcon + '</button>' +
+            '</div>' +
+            '<p class="opera-en">' + esc(channel.name) + ' · ' + esc(channel.en) + '</p>' +
+            '<h1 class="opera-piece">' + esc(channel.piece) + '</h1>' +
             '<p class="opera-desc">' + esc(channel.desc) + '</p>' +
             (channel.lines && channel.lines.length
-              ? '<blockquote class="opera-lines">' + channel.lines.map(function (line) { return '<p>' + line + '</p>'; }).join('') + '</blockquote>'
+              ? '<blockquote class="opera-lines-dark">' + channel.lines.map(function (line) { return '<p>' + line + '</p>'; }).join('') + '</blockquote>'
               : '') +
             (file
-              ? '<div class="opera-player">' +
-                  '<button class="opera-play' + (playing ? ' on' : '') + '" data-action="opera-toggle" aria-label="播放戏曲">' + playIcon + '</button>' +
+              ? '<div class="opera-player-dark">' +
                   '<div class="opera-trackbar">' +
                     '<div class="opera-progress"><i id="opera-progress"></i></div>' +
                     '<span class="opera-time" id="opera-time">00:00</span>' +
                   '</div>' +
-                '</div>' +
-                '<p class="opera-status" id="opera-status"' + (statusText ? '' : ' hidden') + '>' + statusText + '</p>'
-              : '<div class="opera-pending"><span>这一折的音源还在置办。</span>' +
+                  '<p class="opera-status" id="opera-status"' + (statusText ? '' : ' hidden') + '>' + statusText + '</p>' +
+                '</div>'
+              : '<div class="opera-pending-dark"><span>这一折的音源还在置办。</span>' +
                   '<button class="btn ghost small" data-action="opera-read">听戏文</button></div>') +
             (channel.credit ? '<p class="opera-credit">录音：' + esc(channel.credit) + '</p>' : '') +
             '<a class="opera-search" href="' + searchUrl + '" target="_blank" rel="noopener">去 B 站找这一折 ' + icon('chev') + '</a>' +
           '</div>' +
+          (channel.id === 'live'
+            ? '<div class="opera-tracks-dark">' +
+                [0, 1].map(function (i) {
+                  var on = App.operaLive === i;
+                  return '<button class="opera-track-dark' + (on ? ' on' : '') + '" data-action="opera-live" data-index="' + i + '">' +
+                    '<span class="ot-no">0' + (i + 1) + '</span>' +
+                    '<span class="ot-name">' + (i === 0 ? '第一段 · 开锣' : '第二段 · 过门') + '<i>戏台现场拾音</i></span>' +
+                    '<span class="ot-go">' + (on && playing ? '正在放' : '听这段') + '</span>' +
+                  '</button>';
+                }).join('') +
+              '</div>'
+            : '') +
+          '<p class="opera-note">京剧与戏台拾音来自开放授权录音，每段约三十秒，是现场片段，不是名家唱片。黄梅戏、越剧、昆曲先看戏文、听介绍，点上面的按钮去 B 站看全本。</p>' +
         '</div>' +
-        (channel.id === 'live'
-          ? '<div class="opera-tracks">' +
-              [0, 1].map(function (i) {
-                var on = App.operaLive === i;
-                return '<button class="opera-track' + (on ? ' on' : '') + '" data-action="opera-live" data-index="' + i + '">' +
-                  '<span class="opera-track-no">0' + (i + 1) + '</span>' +
-                  '<span class="opera-track-name">' + (i === 0 ? '第一段 · 开锣' : '第二段 · 过门') + '<i>戏台现场拾音</i></span>' +
-                  '<span class="opera-track-go">' + (on && playing ? '正在放' : '听这段') + '</span></button>';
-              }).join('') +
-            '</div>'
-          : '') +
-        '<p class="opera-note">京剧与戏台拾音来自开放授权录音，每段约三十秒，是现场片段，不是名家唱片。黄梅戏、越剧、昆曲先看戏文、听介绍，点上面的按钮去 B 站看全本。</p>' +
       '</div>'
     );
   }
@@ -1928,6 +2117,7 @@
             orb.className = 'breath-orb done';
             roundEl.textContent = '四轮完成，慢慢睁开眼睛';
             again.hidden = false;
+            addBreathMinutes(8);
             return;
           }
           roundEl.textContent = '第 ' + round + ' / 4 轮';
@@ -1991,6 +2181,7 @@
 
     function finish() {
       done = true;
+      addBreathMinutes(4);
       if (timer) { root.clearTimeout(timer); timer = null; }
       textEl.textContent = '想睡就睡吧，晚安。';
       countEl.textContent = '做完了';
@@ -2059,6 +2250,23 @@
         App.data.notes = App.data.notes.map(function (n) { return n.id === id ? Object.assign({}, n, { read: true }) : n; });
         Store.save(App.data);
         toast('好，孩子知道了');
+        render();
+        break;
+      }
+      case 'quote-save': {
+        var poemCard = root.Poems && root.Poems.card ? root.Poems.card() : null;
+        if (!poemCard) break;
+        if (!App.data.quotes) App.data.quotes = [];
+        if (!App.data.quotes.some(function (q) { return q.dayKey === poemCard.dayKey; })) {
+          App.data.quotes.push({
+            dayKey: poemCard.dayKey,
+            lines: poemCard.poem.lines,
+            title: poemCard.poem.title,
+            author: poemCard.poem.author
+          });
+          Store.save(App.data);
+        }
+        toast('存好了，想再看就在这儿');
         render();
         break;
       }

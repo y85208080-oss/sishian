@@ -44,10 +44,10 @@
 
   function topics(dialect) {
     return [
-      pick('说说今天', '讲下今日', '摆下今天', dialect),
-      pick('想孩子了', '想阿仔喇', '想娃儿了', dialect),
+      pick('心里有点闷', '心里有啲闷', '心里有点闷', dialect),
+      pick('晚上睡不着', '夜晚瞓唔着', '晚上睡不着', dialect),
       pick('想听戏', '想听戏', '想听戏', dialect),
-      pick('讲个老故事', '讲个旧故事', '讲个老故事', dialect)
+      pick('讲个故事', '讲个故仔', '讲个故事', dialect)
     ];
   }
 
